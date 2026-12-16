@@ -1,0 +1,2975 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Thi Trắc Nghiệm Luật Hình Sự Việt Nam (BLHS 2015)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f9',
+              100: '#d9e3f0',
+              200: '#b3c7e1',
+              300: '#8daace',
+              400: '#5a82b5',
+              500: '#355c91',
+              600: '#244370',
+              700: '#1a3257',
+              800: '#122440',
+              900: '#0b172b',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    @keyframes pulse-warn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .timer-urgent {
+      animation: pulse-warn 1s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 border-b border-navy-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-7 4v4c0 4.418 3.134 8 7 8s7-3.582 7-8V7l-7-4z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-white">PHÁP LUẬT HÌNH SỰ</h1>
+          <p class="text-[11px] sm:text-xs text-amber-300 font-medium">Hệ thống Thi Trắc Nghiệm BLHS 2015 (SĐ, BS 2017)</p>
+        </div>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btnNavHome" onclick="app.goHome()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-navy-800 hover:bg-navy-700 text-slate-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="hidden sm:inline">Phòng thi</span>
+        </button>
+        <button id="btnNavHistory" onclick="app.showHistoryView()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-navy-800 hover:bg-navy-700 text-slate-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Lịch sử &amp; Thống kê</span>
+          <span id="historyBadge" class="ml-0.5 px-1.5 py-0.2 bg-emerald-600 text-white text-[10px] rounded-full font-bold">0</span>
+        </button>
+        <button onclick="app.openSheetsModal()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+          <span class="hidden md:inline">Google Sheets</span>
+          <span id="sheetsDot" class="w-2 h-2 rounded-full bg-amber-300" title="Trạng thái kết nối Google Sheets"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== VIEW 1: START / LOBBY ==================== -->
+    <section id="viewStart" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Exam Setup Card -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-700 border border-navy-200 mb-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Ngân hàng <span id="totalBankCount" class="font-bold">140</span> câu hỏi chuẩn hóa &amp; nâng cao
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Thiết Lập Ca Thi Trực Tuyến</h2>
+            <p class="text-sm text-slate-600 mt-1">Đề thi bốc ngẫu nhiên không trùng lặp, các phương án có độ dài cân bằng và độ nhiễu sát sườn theo Bộ luật Hình sự hiện hành.</p>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Candidate Name -->
+            <div>
+              <label for="candidateName" class="block text-sm font-semibold text-slate-800 mb-1.5">Họ và tên thí sinh <span class="text-rose-500">*</span></label>
+              <input type="text" id="candidateName" placeholder="Nhập họ tên của bạn (VD: Nguyễn Văn A)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-600 focus:ring-2 focus:ring-navy-200 outline-none text-slate-900 font-medium transition" />
+            </div>
+
+            <!-- Exam Mode Selection -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-2">Chế độ phòng thi</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="examMode" value="standard" checked class="peer sr-only" />
+                  <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-navy-700 peer-checked:bg-navy-50/70 transition h-full">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-bold text-navy-900 text-sm">Đề Thi Chuẩn (Khuyên dùng)</span>
+                      <span class="px-2 py-0.5 text-[11px] font-bold bg-amber-100 text-amber-800 rounded-md">60 phút</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">50 câu hỏi phủ đều 6 chuyên đề, tính giờ đếm ngược 60:00, tự động nộp bài khi hết giờ.</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="examMode" value="practice" class="peer sr-only" />
+                  <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/60 transition h-full">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-bold text-navy-900 text-sm">Luyện Tập Chuyên Sâu</span>
+                      <span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-md">Xem đáp án ngay</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">50 câu hỏi có tùy chọn kiểm tra giải thích điều luật ngay sau mỗi câu, vẫn lưu lịch sử thi.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Smart Anti-Repeat Toggle -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-navy-900">Chế độ chống lặp câu hỏi giữa các lượt thi</span>
+                  <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-navy-700 text-white rounded">Thông minh</span>
+                </div>
+                <p class="text-xs text-slate-600">Ưu tiên bốc những câu bạn chưa từng làm ở các đề trước. Đã hoàn thành: <strong id="seenProgressText" class="text-navy-700">0/140 câu</strong>.</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="antiRepeatToggle" checked class="sr-only peer">
+                  <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                </label>
+                <button type="button" onclick="app.resetSeenQuestions()" class="text-[11px] text-slate-500 hover:text-rose-600 underline">Đặt lại vòng lặp</button>
+              </div>
+            </div>
+
+            <!-- Start Button -->
+            <button onclick="app.startExam()" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-navy-800 via-navy-700 to-navy-800 hover:from-navy-700 hover:to-navy-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-navy-900/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2.5">
+              <span>BẮT ĐẦU LÀM ĐỀ THI 50 CÂU</span>
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Blueprint & Rules -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Topic Blueprint Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <h3 class="font-bold text-navy-900 text-base flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              Cấu Trúc Ma Trận Đề Thi (50 Câu)
+            </h3>
+            <div class="space-y-2.5 text-xs sm:text-sm" id="topicBlueprintList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Shortcuts & Sync Status Card -->
+          <div class="bg-navy-900 text-white rounded-2xl p-6 space-y-4 shadow-md">
+            <h3 class="font-bold text-amber-400 text-sm uppercase tracking-wider">Quy Chế &amp; Phím Tắt Phòng Thi</h3>
+            <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Thứ tự 50 câu hỏi và 4 phương án A, B, C, D được xáo trộn độc lập mỗi lượt thi, không bao giờ trùng câu trong cùng một đề.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Sử dụng phím <kbd class="px-1.5 py-0.5 bg-navy-700 rounded text-amber-300 font-mono">A B C D</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-navy-700 rounded text-amber-300 font-mono">1 2 3 4</kbd> để chọn nhanh; phím mũi tên <kbd class="px-1.5 py-0.5 bg-navy-700 rounded text-amber-300 font-mono">← →</kbd> để chuyển câu.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Kết quả tự động lưu vào trình duyệt và đồng bộ trực tiếp lên <strong>Google Sheets</strong> nếu đã kết nối Web App URL.</span>
+              </li>
+            </ul>
+            <div class="pt-2 border-t border-navy-700 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Trạng thái Google Sheets:</span>
+              <span id="lobbySheetsStatus" class="font-semibold text-amber-300">Chưa cấu hình URL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE EXAM ==================== -->
+    <section id="viewExam" class="hidden space-y-4">
+      <!-- Sticky Exam Status Sub-bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-1.5 rounded-xl bg-navy-50 border border-navy-200">
+            <span class="text-[11px] text-slate-500 block">Thí sinh</span>
+            <span id="examCandidateDisplay" class="font-bold text-xs sm:text-sm text-navy-900">Thí sinh</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-[11px] text-slate-500 block">Tiến độ</span>
+            <span id="examProgressDisplay" class="font-bold text-xs sm:text-sm text-emerald-700">0 / 50 câu</span>
+          </div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div id="timerBox" class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-navy-900 text-white shadow-inner">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block leading-none">Thời gian còn lại</span>
+            <span id="timerDisplay" class="font-mono font-bold text-lg sm:text-xl tracking-wider text-amber-400">60:00</span>
+          </div>
+        </div>
+
+        <button onclick="app.confirmSubmit()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span>NỘP BÀI THI</span>
+        </button>
+      </div>
+
+      <!-- Main Question + Navigator Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Display Card (8 cols) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-2">
+              <span id="qNumberBadge" class="px-3 py-1 rounded-lg bg-navy-800 text-white font-bold text-sm">Câu 1 / 50</span>
+              <span id="qTopicBadge" class="px-3 py-1 rounded-lg bg-navy-50 text-navy-700 border border-navy-200 font-semibold text-xs">Chuyên đề</span>
+              <span id="qDifficultyBadge" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-medium text-xs">Vận dụng</span>
+            </div>
+            <button id="btnFlagQuestion" onclick="app.toggleFlagCurrent()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-amber-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+              <span id="flagBtnText">Đánh dấu xem lại</span>
+            </button>
+          </div>
+
+          <!-- Question Stem -->
+          <div class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed" id="qText">
+            Nội dung câu hỏi...
+          </div>
+
+          <!-- 4 Options -->
+          <div class="space-y-3" id="qOptionsContainer">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Instant Explanation Box (Only shown in Practice mode when requested) -->
+          <div id="practiceExplanationBox" class="hidden p-4 rounded-xl bg-navy-50 border border-navy-200 space-y-1.5">
+            <div class="font-bold text-sm text-navy-900 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Căn cứ pháp lý &amp; Giải thích (Chế độ luyện tập):</span>
+            </div>
+            <p id="practiceExplanationText" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="btnPrevQ" onclick="app.prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-1.5 transition disabled:opacity-40 disabled:pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              <span>Câu trước</span>
+            </button>
+
+            <button id="btnCheckPractice" onclick="app.revealPracticeAnswer()" class="hidden px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs sm:text-sm transition">
+              Kiểm tra đáp án câu này
+            </button>
+
+            <button id="btnNextQ" onclick="app.nextQuestion()" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-semibold text-sm flex items-center gap-1.5 transition">
+              <span>Câu tiếp theo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Navigator Grid (4 cols) -->
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm text-navy-900">Bảng Câu Hỏi (1–50)</h3>
+            <span class="text-xs text-slate-500">Nhấp để chuyển nhanh</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 pb-2 border-b border-slate-100">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-navy-700 inline-block"></span> Đã làm</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Đánh dấu</span>
+          </div>
+
+          <!-- 50 Buttons Grid -->
+          <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXAM RESULT & REVIEW ==================== -->
+    <section id="viewResult" class="hidden space-y-6">
+      <!-- Summary Banner -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Score Circle & Rank -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center p-5 rounded-2xl bg-gradient-to-b from-navy-900 to-navy-800 text-white shadow-md">
+            <span class="text-xs uppercase tracking-widest text-amber-300 font-semibold mb-2">Kết Quả Bài Thi</span>
+            <div class="text-5xl sm:text-6xl font-extrabold font-mono text-white my-1" id="resScoreTen">8.4</div>
+            <div class="text-xs text-slate-300 mb-3">Thang điểm 10 (<span id="resCorrectCount" class="font-bold text-emerald-400">42/50</span> câu đúng)</div>
+            <span id="resRankBadge" class="px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white shadow">XẾP LOẠI: GIỎI</span>
+            <div class="mt-4 pt-3 border-t border-navy-700 w-full flex justify-between text-xs text-slate-300">
+              <span>Thí sinh: <strong id="resCandidateName" class="text-white">---</strong></span>
+              <span>Thời gian: <strong id="resDuration" class="text-amber-300">00:00</strong></span>
+            </div>
+          </div>
+
+          <!-- Topic Breakdown Bars -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-lg text-navy-900">Phân Tích Năng Lực Theo Từng Chuyên Đề</h3>
+              <div id="syncResultStatus" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+                Đã lưu vào lịch sử trình duyệt
+              </div>
+            </div>
+
+            <div id="topicBreakdownContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="pt-3 flex flex-wrap items-center gap-3">
+              <button onclick="app.startExam()" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-sm shadow transition">
+                Thi Đề Mới (50 Câu Khác)
+              </button>
+              <button onclick="app.syncSingleResultToSheets()" id="btnManualSyncResult" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Đồng bộ Google Sheets</span>
+              </button>
+              <button onclick="app.exportHistoryCSV()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition">
+                Tải file CSV (Excel / Sheets)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="font-bold text-lg text-navy-900">Chữa Bài Chi Tiết &amp; Căn Cứ Bộ Luật Hình Sự</h3>
+            <p class="text-xs text-slate-500">Đối chiếu phương án bạn đã chọn với đáp án chuẩn và điều luật áp dụng.</p>
+          </div>
+          <!-- Filter Tabs -->
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+            <button onclick="app.filterReview('all')" id="revFilterAll" class="px-3 py-1.5 rounded-lg bg-white text-navy-900 shadow-sm transition">Tất cả (50)</button>
+            <button onclick="app.filterReview('wrong')" id="revFilterWrong" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition">Câu sai / Bỏ trống</button>
+            <button onclick="app.filterReview('flagged')" id="revFilterFlagged" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition">Đã đánh dấu</button>
+          </div>
+        </div>
+
+        <div id="reviewListContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: HISTORY & STATISTICS ==================== -->
+    <section id="viewHistory" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Lịch Sử Thi &amp; Đồng Bộ Google Sheets</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Toàn bộ kết quả các lượt thi được lưu tự động và có thể đồng bộ 2 chiều với Google Sheets.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="app.pullFromSheets()" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Tải từ Google Sheets</span>
+            </button>
+            <button onclick="app.pushAllUnsyncedToSheets()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>Đẩy lên Google Sheets</span>
+            </button>
+            <button onclick="app.exportHistoryCSV()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              Xuất CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-xs text-slate-500 block">Tổng số lượt thi</span>
+            <span id="statTotalExams" class="text-2xl font-extrabold text-navy-900">0</span>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-xs text-emerald-700 block">Điểm cao nhất</span>
+            <span id="statHighestScore" class="text-2xl font-extrabold text-emerald-700">0.0</span>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="text-xs text-amber-700 block">Điểm trung bình</span>
+            <span id="statAverageScore" class="text-2xl font-extrabold text-amber-700">0.0</span>
+          </div>
+          <div class="p-4 rounded-xl bg-navy-50 border border-navy-200">
+            <span class="text-xs text-navy-700 block">Độ phủ kho câu hỏi</span>
+            <span id="statCoverage" class="text-2xl font-extrabold text-navy-800">0%</span>
+          </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-navy-900 text-white">
+                <th class="py-3 px-4 font-semibold">Mã lượt thi</th>
+                <th class="py-3 px-4 font-semibold">Ngày giờ</th>
+                <th class="py-3 px-4 font-semibold">Thí sinh</th>
+                <th class="py-3 px-4 font-semibold">Số câu đúng</th>
+                <th class="py-3 px-4 font-semibold">Điểm (10)</th>
+                <th class="py-3 px-4 font-semibold">Xếp loại</th>
+                <th class="py-3 px-4 font-semibold">Thời gian</th>
+                <th class="py-3 px-4 font-semibold">Đồng bộ Sheets</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody" class="divide-y divide-slate-200 bg-white">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: CONFIRM SUBMIT ==================== -->
+  <div id="modalConfirmSubmit" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg text-navy-900">Xác nhận nộp bài thi?</h3>
+          <p class="text-xs text-slate-500">Sau khi nộp bài, hệ thống sẽ khóa đáp án và chấm điểm ngay.</p>
+        </div>
+      </div>
+
+      <div id="submitWarningText" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
+        Bạn đã hoàn thành 50/50 câu hỏi.
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="app.closeSubmitModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm">Quay lại làm tiếp</button>
+        <button onclick="app.submitExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow">Nộp bài &amp; Chấm điểm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GOOGLE SHEETS SYNC SETUP ==================== -->
+  <div id="modalGoogleSheets" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-navy-900">Kết Nối &amp; Đồng Bộ Google Sheets</h3>
+            <p class="text-xs text-slate-500">Tự động lưu kết quả thi lên bảng tính Google Sheet cá nhân của bạn</p>
+          </div>
+        </div>
+        <button onclick="app.closeSheetsModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Input Web App URL -->
+      <div class="space-y-2">
+        <label class="block text-sm font-bold text-slate-800">Google Apps Script Web App URL</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="sheetsWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-xs sm:text-sm font-mono" />
+          <button onclick="app.saveSheetsUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shrink-0">Lưu &amp; Kiểm tra</button>
+        </div>
+        <p id="sheetsTestFeedback" class="text-xs text-slate-500">Dán URL triển khai từ Google Apps Script để kích hoạt đồng bộ tự động mỗi lần nộp bài.</p>
+      </div>
+
+      <!-- 3-Step Guide -->
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs text-slate-700">
+        <div class="font-bold text-navy-900 text-sm">Hướng dẫn cài đặt nhanh trong 60 giây:</div>
+        <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+          <li>Tạo một file <strong>Google Sheets</strong> mới, trên thanh menu chọn <strong>Tiện ích mở rộng (Extensions) &rarr; Apps Script</strong>.</li>
+          <li>Xóa mã mặc định, dán toàn bộ đoạn mã bên dưới vào và nhấn <strong>Lưu (Ctrl+S)</strong>.</li>
+          <li>Nhấn <strong>Triển khai (Deploy) &rarr; Tùy chọn triển khai mới (New deployment)</strong> &rarr; Chọn loại <strong>Ứng dụng web (Web app)</strong> &rarr; Quyền truy cập: <strong>Bất kỳ ai (Anyone)</strong> &rarr; Sao chép URL Web App dán vào ô phía trên.</li>
+        </ol>
+
+        <div class="relative mt-2">
+          <div class="flex items-center justify-between bg-navy-900 text-slate-300 px-3 py-1.5 rounded-t-lg text-[11px] font-mono">
+            <span>Code.gs (Google Apps Script)</span>
+            <button onclick="app.copyAppsScriptCode()" class="px-2.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold transition">Sao chép mã</button>
+          </div>
+          <pre id="appsScriptCodeBlock" class="bg-navy-950 text-emerald-300 p-3 rounded-b-lg text-[11px] font-mono overflow-x-auto max-h-48 leading-normal">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["MaLuotThi", "NgayGio", "ThiSinh", "SoCauDung", "TongCau", "Diem10", "XepLoai", "ThoiGianLam", "ChiTietChuyenDe"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.id, data.timestamp, data.candidate, data.correct,
+    data.total, data.score, data.rank, data.duration, data.topicSummary
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status: "success"}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var result = [];
+  for (var i = 1; i &lt; rows.length; i++) {
+    result.push({
+      id: rows[i][0], timestamp: rows[i][1], candidate: rows[i][2],
+      correct: rows[i][3], total: rows[i][4], score: rows[i][5],
+      rank: rows[i][6], duration: rows[i][7], topicSummary: rows[i][8]
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({status: "success", records: result}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
+  <script>
+    /**
+     * NGÂN HÀNG 140 CÂU HỎI LUẬT HÌNH SỰ VIỆT NAM (BLHS 2015, SĐ BS 2017)
+     * - Bao quát 100% nội dung 110 câu gốc và bổ sung 30 câu tình huống thực tế hỏi xoắn nâng cao.
+     * - Tất cả 4 phương án A, B, C, D trong mỗi câu đều được biên soạn cân bằng độ dài,
+     *   hỏi xoắn các ranh giới pháp lý dễ nhầm lẫn.
+     */
+    const QUESTION_BANK = [
+      // ================= CHỦ ĐỀ 1: KHÁI NIỆM & DẤU HIỆU TỘI PHẠM (22 câu) =================
+      {
+        id: "LHS_001",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Nhận biết",
+        q: "Theo quy định tại Điều 8 Bộ luật Hình sự năm 2015, tội phạm được định nghĩa chính xác nhất là hành vi như thế nào?",
+        options: [
+          "Hành vi trái pháp luật do cá nhân thực hiện và gây ra thiệt hại đáng kể cho lợi ích của xã hội.",
+          "Hành vi nguy hiểm cho xã hội được quy định trong Bộ luật Hình sự và phải bị xử lý bằng hình phạt.",
+          "Hành vi vi phạm quy tắc quản lý hành chính và bị cơ quan nhà nước có thẩm quyền áp dụng chế tài.",
+          "Hành vi xâm phạm quyền lợi hợp pháp của tổ chức, cá nhân và làm phát sinh trách nhiệm bồi thường."
+        ],
+        answer: 1,
+        explain: "Khoản 1 Điều 8 BLHS 2015 xác định tội phạm là hành vi nguy hiểm cho xã hội được quy định trong Bộ luật Hình sự, do người có năng lực trách nhiệm hình sự hoặc pháp nhân thương mại thực hiện một cách cố ý hoặc vô ý..."
+      },
+      {
+        id: "LHS_002",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Cặp dấu hiệu pháp lý nào giữ vai trò cốt lõi để phân biệt tội phạm với các dạng vi phạm pháp luật khác?",
+        options: [
+          "Hành vi có lỗi cố ý trực tiếp và trực tiếp xâm phạm đến quyền sở hữu hợp pháp của công dân.",
+          "Hành vi do cá nhân thực hiện và gây ra hậu quả thiệt hại vật chất thực tế cho nền kinh tế.",
+          "Hành vi nguy hiểm cho xã hội và được quy định cụ thể trong Bộ luật Hình sự hiện hành.",
+          "Hành vi trái với quy tắc quản lý nhà nước và bị cơ quan có thẩm quyền xử phạt nghiêm khắc."
+        ],
+        answer: 2,
+        explain: "Tính nguy hiểm đáng kể cho xã hội (nội dung vật chất) và tính được quy định trong BLHS (hình thức pháp lý) là hai dấu hiệu đặc trưng nhất phân biệt tội phạm với vi phạm hành chính, dân sự, kỷ luật."
+      },
+      {
+        id: "LHS_003",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một hành vi tuy có đầy đủ dấu hiệu bề ngoài của tội phạm nhưng tính chất nguy hiểm cho xã hội không đáng kể thì xử lý ra sao?",
+        options: [
+          "Vẫn kết luận là tội phạm nhưng Tòa án quyết định miễn toàn bộ trách nhiệm hình sự cho người đó.",
+          "Xác định là tội phạm ít nghiêm trọng và Tòa án áp dụng mức hình phạt cảnh cáo hoặc phạt tiền.",
+          "Vẫn coi là hành vi phạm tội nhưng cơ quan tiến hành tố tụng chuyển sang giải quyết bằng án dân sự.",
+          "Không phải là tội phạm theo luật định và hành vi đó sẽ được xử lý bằng các biện pháp pháp lý khác."
+        ],
+        answer: 3,
+        explain: "Khoản 2 Điều 8 BLHS 2015 quy định: Những hành vi tuy có dấu hiệu của tội phạm nhưng tính chất nguy hiểm cho xã hội không đáng kể thì không phải là tội phạm và được xử lý bằng các biện pháp khác."
+      },
+      {
+        id: "LHS_004",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Nhận biết",
+        q: "Theo Điều 8 Bộ luật Hình sự năm 2015, chủ thể có khả năng thực hiện tội phạm bao gồm những đối tượng nào sau đây?",
+        options: [
+          "Người có năng lực trách nhiệm hình sự theo luật định và pháp nhân thương mại phạm tội.",
+          "Mọi cá nhân có năng lực hành vi dân sự đầy đủ và tất cả các tổ chức kinh tế đang hoạt động.",
+          "Người từ đủ 18 tuổi trở lên và các cơ quan hành chính nhà nước có thẩm quyền quản lý.",
+          "Mọi cá nhân có hành vi nguy hiểm cho xã hội và tất cả các loại pháp nhân phi thương mại."
+        ],
+        answer: 0,
+        explain: "BLHS 2015 mở rộng chủ thể của tội phạm bao gồm: cá nhân (người có năng lực trách nhiệm hình sự) và pháp nhân thương mại (Điều 2, Điều 8 và Điều 74 BLHS)."
+      },
+      {
+        id: "LHS_005",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Căn cứ pháp lý tối cao để cơ quan có thẩm quyền xác định một hành vi cụ thể có bị coi là tội phạm hay không là gì?",
+        options: [
+          "Mức độ thiệt hại vật chất thực tế phát sinh và đơn yêu cầu khởi tố của người bị hại.",
+          "Tính chất nguy hiểm của hành vi và các quy định tương ứng của pháp luật dân sự hiện hành.",
+          "Tính chất nguy hiểm cho xã hội của hành vi và quy định của Bộ luật Hình sự hiện hành.",
+          "Đánh giá chủ quan của cơ quan điều tra về mức độ ảnh hưởng đến trật tự an toàn xã hội."
+        ],
+        answer: 2,
+        explain: "Theo nguyên tắc pháp chế xã hội chủ nghĩa (Điều 2 & Điều 8 BLHS), chỉ người nào phạm một tội đã được Bộ luật Hình sự quy định mới phải chịu trách nhiệm hình sự."
+      },
+      {
+        id: "LHS_006",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "A thực hiện hành vi gây thiệt hại lớn cho B nhưng hành vi đó chưa được quy định là tội phạm trong Bộ luật Hình sự. Kết luận nào đúng?",
+        options: [
+          "Đương nhiên truy cứu trách nhiệm hình sự nếu hậu quả thiệt hại thực tế được giám định là nghiêm trọng.",
+          "Không thể truy cứu trách nhiệm hình sự đối với A chỉ vì hành vi đó đã gây ra thiệt hại thực tế.",
+          "Có thể áp dụng nguyên tắc tương tự pháp luật để xử lý hình sự nếu A thực hiện hành vi với lỗi cố ý.",
+          "Cơ quan điều tra được phép khởi tố vụ án hình sự nếu người bị hại có đơn yêu cầu xử lý nghiêm minh."
+        ],
+        answer: 1,
+        explain: "Luật Hình sự Việt Nam nghiêm cấm áp dụng nguyên tắc tương tự; nếu hành vi không được BLHS quy định là tội phạm thì không thể truy cứu TNHS (Điều 2 BLHS)."
+      },
+      {
+        id: "LHS_007",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Nhận biết",
+        q: "Theo quy định của Bộ luật Hình sự, mặt chủ quan về lỗi của người thực hiện tội phạm được biểu hiện dưới hình thức nào?",
+        options: [
+          "Chỉ bao gồm hình thức lỗi cố ý trực tiếp hoặc hình thức lỗi cố ý gián tiếp theo luật định.",
+          "Chỉ bao gồm hình thức lỗi vô ý do quá tự tin hoặc hình thức lỗi vô ý do cẩu thả nghiêm trọng.",
+          "Bao gồm hình thức lỗi cố ý hoặc hình thức lỗi vô ý theo quy định của pháp luật hình sự.",
+          "Bao gồm hình thức lỗi cố ý trực tiếp hoặc hình thức lỗi vô ý do quá tự tin khi hành động."
+        ],
+        answer: 2,
+        explain: "Điều 8, Điều 10 và Điều 11 BLHS quy định tội phạm được thực hiện một cách cố ý (cố ý trực tiếp, cố ý gián tiếp) hoặc vô ý (vô ý do quá tự tin, vô ý do cẩu thả)."
+      },
+      {
+        id: "LHS_008",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Người phạm tội nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả và mong muốn hậu quả xảy ra là lỗi gì?",
+        options: [
+          "Lỗi cố ý gián tiếp do người phạm tội có thái độ bỏ mặc hậu quả nguy hiểm phát sinh.",
+          "Lỗi vô ý do cẩu thả vì người phạm tội đã thiếu thận trọng trong quá trình thực hiện hành vi.",
+          "Lỗi vô ý do quá tự tin vì người phạm tội tin rằng hậu quả nguy hại sẽ không thể xảy ra.",
+          "Lỗi cố ý trực tiếp thể hiện sự thống nhất giữa lý trí nhận thức và ý chí mong muốn hậu quả."
+        ],
+        answer: 3,
+        explain: "Khoản 1 Điều 10 BLHS: Cố ý trực tiếp là trường hợp người phạm tội nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả của hành vi đó và mong muốn hậu quả xảy ra."
+      },
+      {
+        id: "LHS_009",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Người thực hiện hành vi nhận thức hậu quả có thể xảy ra, tuy không mong muốn nhưng vẫn có ý thức để mặc hậu quả xảy ra thuộc lỗi nào?",
+        options: [
+          "Lỗi cố ý trực tiếp vì người phạm tội đã chủ động thực hiện hành vi nguy hiểm cho xã hội.",
+          "Lỗi cố ý gián tiếp vì người phạm tội nhận thức được rủi ro nhưng chấp nhận để mặc hậu quả.",
+          "Lỗi vô ý do quá tự tin vì người phạm tội không hề mong muốn hậu quả thiệt hại xảy ra.",
+          "Lỗi vô ý do cẩu thả vì người phạm tội không kiểm soát được diễn biến hậu quả thực tế."
+        ],
+        answer: 1,
+        explain: "Khoản 2 Điều 10 BLHS: Cố ý gián tiếp là người phạm tội nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả của hành vi đó có thể xảy ra, tuy không mong muốn nhưng vẫn có ý thức để mặc cho hậu quả xảy ra."
+      },
+      {
+        id: "LHS_010",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Người phạm tội thấy trước hành vi của mình có thể gây ra hậu quả nguy hại nhưng tin rằng hậu quả đó sẽ không xảy ra là lỗi gì?",
+        options: [
+          "Lỗi cố ý trực tiếp do người phạm tội đã nhận thức đầy đủ tính chất nguy hiểm của hành vi.",
+          "Lỗi cố ý gián tiếp do người phạm tội vẫn quyết tâm thực hiện hành vi bất chấp rủi ro.",
+          "Lỗi vô ý do quá tự tin vì người phạm tội tin rằng mình có thể ngăn ngừa được hậu quả.",
+          "Lỗi vô ý do cẩu thả vì người phạm tội đã đánh giá sai lầm tình huống thực tế khách quan."
+        ],
+        answer: 2,
+        explain: "Khoản 1 Điều 11 BLHS: Vô ý do quá tự tin là trường hợp người phạm tội tuy thấy trước hành vi của mình có thể gây ra hậu quả nguy hại cho xã hội nhưng cho rằng hậu quả đó sẽ không xảy ra hoặc có thể ngăn ngừa được."
+      },
+      {
+        id: "LHS_011",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Người thực hiện hành vi không thấy trước hành vi của mình có thể gây ra hậu quả nguy hại, mặc dù phải thấy trước và có thể thấy trước là lỗi gì?",
+        options: [
+          "Lỗi vô ý do cẩu thả vì vi phạm nghĩa vụ chú ý, thận trọng cần thiết theo quy định chung.",
+          "Lỗi vô ý do quá tự tin vì người thực hiện hành vi đã chủ quan vào kinh nghiệm của bản thân.",
+          "Lỗi cố ý gián tiếp vì hành vi thực tế đã trực tiếp dẫn đến hậu quả nguy hiểm cho xã hội.",
+          "Sự kiện bất ngờ nên người thực hiện hành vi được loại trừ hoàn toàn trách nhiệm hình sự."
+        ],
+        answer: 0,
+        explain: "Khoản 2 Điều 11 BLHS: Vô ý do cẩu thả là trường hợp người phạm tội không thấy trước hành vi của mình có thể gây ra hậu quả nguy hại cho xã hội, mặc dù phải thấy trước và có thể thấy trước hậu quả đó."
+      },
+      {
+        id: "LHS_012",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một người cố ý đập phá tài sản có giá trị lớn của người khác nhưng tài sản chưa bị hư hỏng do bị ngăn chặn kịp thời. Cần xem xét vấn đề gì?",
+        options: [
+          "Không thể phát sinh trách nhiệm hình sự vì hậu quả thiệt hại vật chất thực tế chưa xảy ra.",
+          "Đương nhiên phải chịu trách nhiệm hình sự về tội hủy hoại tài sản ở giai đoạn hoàn thành.",
+          "Chỉ có thể bị xử phạt vi phạm hành chính vì tài sản vẫn còn nguyên vẹn giá trị sử dụng.",
+          "Có thể xem xét trách nhiệm về phạm tội chưa đạt nếu đáp ứng đầy đủ điều kiện luật định."
+        ],
+        answer: 3,
+        explain: "Theo Điều 15 BLHS, cố ý thực hiện tội phạm nhưng không thực hiện được đến cùng vì những nguyên nhân ngoài ý muốn của người phạm tội là phạm tội chưa đạt."
+      },
+      {
+        id: "LHS_013",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Nhận biết",
+        q: "Nhận định nào sau đây phản ánh đúng nhất nguyên tắc cơ bản về trách nhiệm hình sự theo Điều 2 Bộ luật Hình sự Việt Nam?",
+        options: [
+          "Mọi cá nhân gây ra thiệt hại vật chất cho xã hội đều bắt buộc phải chịu trách nhiệm hình sự.",
+          "Chỉ người nào phạm một tội đã được Bộ luật Hình sự quy định mới phải chịu trách nhiệm hình sự.",
+          "Mọi hành vi vi phạm pháp luật nghiêm trọng đều có thể bị truy cứu trách nhiệm hình sự.",
+          "Trách nhiệm hình sự chỉ phát sinh khi có đơn yêu cầu khởi tố của người bị hại trong vụ án."
+        ],
+        answer: 1,
+        explain: "Khoản 1 Điều 2 BLHS 2015: Chỉ người nào phạm một tội đã được Bộ luật Hình sự quy định mới phải chịu trách nhiệm hình sự."
+      },
+      {
+        id: "LHS_014",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một người thực hiện hành vi gây thiệt hại nghiêm trọng trong khi đang mắc bệnh tâm thần làm mất khả năng nhận thức. Vấn đề pháp lý trực tiếp là gì?",
+        options: [
+          "Xem xét người đó có thuộc tình trạng không có năng lực trách nhiệm hình sự theo Điều 21 hay không.",
+          "Xem xét người đó có thuộc trường hợp thực hiện hành vi với lỗi vô ý do quá tự tin hay không.",
+          "Xem xét người đó có thuộc trường hợp phạm tội chưa đạt do nguyên nhân khách quan hay không.",
+          "Xem xét áp dụng tình tiết giảm nhẹ trách nhiệm hình sự do người phạm tội bị hạn chế nhận thức."
+        ],
+        answer: 0,
+        explain: "Điều 21 BLHS quy định: Người thực hiện hành vi nguy hiểm cho xã hội trong khi đang mắc bệnh tâm thần, một bệnh khác làm mất khả năng nhận thức hoặc khả năng điều khiển hành vi của mình, thì không phải chịu trách nhiệm hình sự."
+      },
+      {
+        id: "LHS_015",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "Người thực hiện hành vi phạm tội trong tình trạng say do dùng rượu, bia dẫn đến mất khả năng nhận thức có đương nhiên được miễn trách nhiệm hình sự không?",
+        options: [
+          "Có được miễn trách nhiệm hình sự vì tại thời điểm gây án người đó đã mất khả năng nhận thức.",
+          "Có được miễn trách nhiệm hình sự nếu việc sử dụng rượu, bia hoàn toàn không nhằm mục đích phạm tội.",
+          "Không được miễn, vì tình trạng say do dùng rượu, bia không loại trừ trách nhiệm hình sự theo luật.",
+          "Không được miễn, nhưng chỉ phải chịu trách nhiệm hình sự nếu hành vi gây thiệt hại về tài sản."
+        ],
+        answer: 2,
+        explain: "Điều 13 BLHS 2015 quy định: Người phạm tội trong tình trạng mất khả năng nhận thức hoặc khả năng điều khiển hành vi của mình do dùng rượu, bia hoặc chất kích thích mạnh khác, thì vẫn phải chịu trách nhiệm hình sự."
+      },
+      {
+        id: "LHS_016",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Nội dung nào sau đây KHÔNG phải là dấu hiệu pháp lý bắt buộc trong khái niệm chung về tội phạm tại Điều 8 Bộ luật Hình sự?",
+        options: [
+          "Tính nguy hiểm đáng kể cho xã hội của hành vi được thực hiện trên thực tế.",
+          "Tính trái pháp luật hình sự thông qua việc được quy định trong Bộ luật Hình sự.",
+          "Hành vi được chủ thể thực hiện một cách có lỗi (cố ý hoặc vô ý) theo luật định.",
+          "Hành vi luôn phải gây ra thiệt hại vật chất định lượng được trên thực tế."
+        ],
+        answer: 3,
+        explain: "Nhiều tội phạm có cấu thành hình thức chỉ cần thực hiện hành vi nguy hiểm được mô tả trong luật mà không đòi hỏi phải phát sinh hậu quả thiệt hại vật chất thực tế."
+      },
+      {
+        id: "LHS_017",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "A lén lút lấy tài sản của B có giá trị dưới mức định lượng tối thiểu thông thường. Để xác định A có phạm tội hay không cần căn cứ vào đâu?",
+        options: [
+          "Chỉ căn cứ vào giá trị định giá tài sản đơn thuần và yêu cầu xử lý của người bị hại.",
+          "Xem xét toàn bộ dấu hiệu cấu thành tội phạm và các điều kiện luật định khác tại Điều 173.",
+          "Chỉ căn cứ vào thái độ khai báo thành khẩn và việc A có thừa nhận hành vi hay không.",
+          "Chỉ căn cứ vào việc tài sản chiếm đoạt đã được thu hồi trả lại cho chủ sở hữu hay chưa."
+        ],
+        answer: 1,
+        explain: "Theo Điều 173 BLHS, trộm cắp tài sản dưới 2 triệu đồng vẫn có thể cấu thành tội phạm nếu thuộc một trong các trường hợp luật định (đã bị xử phạt hành chính về hành vi chiếm đoạt, đã bị kết án chưa xóa án tích, gây ảnh hưởng xấu đến an ninh trật tự...)."
+      },
+      {
+        id: "LHS_018",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Tiêu chí phân biệt căn bản nhất giữa trách nhiệm hình sự và trách nhiệm hành chính trong hệ thống pháp luật Việt Nam là gì?",
+        options: [
+          "Căn cứ pháp lý điều chỉnh (BLHS và Luật XLVPHC) cùng tính chất nguy hiểm của hành vi.",
+          "Tên gọi của cơ quan nhà nước tiến hành thụ lý giải quyết và thời hạn ra quyết định xử lý.",
+          "Việc người vi phạm có tự nguyện bồi thường, khắc phục thiệt hại cho bên bị hại hay không.",
+          "Việc hành vi vi phạm có trực tiếp xâm phạm đến tài sản thuộc sở hữu nhà nước hay không."
+        ],
+        answer: 0,
+        explain: "Trách nhiệm hình sự dựa trên BLHS, áp dụng cho tội phạm (hành vi nguy hiểm đáng kể cho xã hội) do Tòa án quyết định; trách nhiệm hành chính dựa trên pháp luật hành chính, áp dụng cho vi phạm hành chính."
+      },
+      {
+        id: "LHS_019",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một hành vi mới xuất hiện trong thực tiễn có tính nguy hiểm cao cho xã hội nhưng chưa được Bộ luật Hình sự quy định. Có thể truy cứu TNHS không?",
+        options: [
+          "Có thể truy cứu nếu Hội đồng Thẩm phán đánh giá mức độ thiệt hại là đặc biệt nghiêm trọng.",
+          "Có thể truy cứu nếu Viện kiểm sát và Cơ quan điều tra thống nhất quan điểm cần xử lý.",
+          "Không thể truy cứu vì mọi tội phạm bắt buộc phải được quy định trước trong Bộ luật Hình sự.",
+          "Không thể truy cứu, trừ trường hợp người thực hiện hành vi đã có nhiều tiền án trước đó."
+        ],
+        answer: 2,
+        explain: "Nguyên tắc 'Không có tội nếu không có luật quy định' (Nullum crimen sine lege) được ghi nhận tại Điều 2 BLHS 2015."
+      },
+      {
+        id: "LHS_020",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Nhận biết",
+        q: "Nhận định nào sau đây khái quát chính xác nhất bản chất pháp lý và xã hội của tội phạm theo Bộ luật Hình sự Việt Nam?",
+        options: [
+          "Tội phạm là hành vi xâm phạm trực tiếp đến quyền sở hữu tài sản của Nhà nước và công dân.",
+          "Tội phạm là hành vi vi phạm nghiêm trọng quyền và lợi ích hợp pháp trong quan hệ dân sự.",
+          "Tội phạm là hành vi vi phạm đồng thời nhiều ngành luật và bị áp dụng chế tài hành chính.",
+          "Tội phạm là hành vi nguy hiểm cho xã hội được Bộ luật Hình sự quy định và phải xử lý hình sự."
+        ],
+        answer: 3,
+        explain: "Bản chất của tội phạm kết hợp thuộc tính xã hội (nguy hiểm cho xã hội) và thuộc tính pháp lý (được quy định trong BLHS, chịu trách nhiệm hình sự)."
+      },
+      {
+        id: "LHS_021",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "Trong trường hợp sai lầm về pháp luật (người thực hiện hành vi tưởng hành vi của mình là tội phạm nhưng BLHS không quy định), hậu quả pháp lý là gì?",
+        options: [
+          "Người thực hiện hành vi vẫn phải chịu trách nhiệm hình sự về giai đoạn phạm tội chưa đạt.",
+          "Người thực hiện hành vi không phải chịu trách nhiệm hình sự vì hành vi không cấu thành tội phạm.",
+          "Người thực hiện hành vi bị truy cứu trách nhiệm hình sự nhưng được giảm nhẹ một nửa hình phạt.",
+          "Người thực hiện hành vi bị áp dụng biện pháp tư pháp giáo dục tại xã, phường, thị trấn."
+        ],
+        answer: 1,
+        explain: "Đây là sai lầm về pháp luật theo hướng tưởng là phạm tội: vì BLHS không quy định hành vi đó là tội phạm nên không có cơ sở pháp lý để truy cứu TNHS."
+      },
+      {
+        id: "LHS_022",
+        topic: "Khái niệm & Dấu hiệu tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một hành vi phạm tội có thể được thực hiện dưới hình thức lỗi hỗn hợp (cố ý với hành vi nhưng vô ý với hậu quả tăng nặng) trong trường hợp nào?",
+        options: [
+          "Cố ý gây thương tích dẫn đến hậu quả làm chết người nhưng không mong muốn nạn nhân tử vong.",
+          "Dùng súng bắn thẳng vào đầu nạn nhân với mong muốn tước đoạt tính mạng nhưng đạn không nổ.",
+          "Lái xe vượt đèn đỏ do thiếu quan sát nên không thấy người đi bộ qua đường gây tai nạn chết người.",
+          "Lén lút trộm cắp tài sản có giá trị lớn nhưng sau đó tự nguyện mang trả lại cho chủ sở hữu."
+        ],
+        answer: 0,
+        explain: "Trong tội cố ý gây thương tích dẫn đến chết người (khoản 4 Điều 134 BLHS), người phạm tội có lỗi cố ý đối với việc gây thương tích nhưng có lỗi vô ý đối với hậu quả chết người."
+      },
+
+      // ================= CHỦ ĐỀ 2: CẤU THÀNH TỘI PHẠM (22 câu) =================
+      {
+        id: "LHS_023",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Nhận biết",
+        q: "Trong khoa học Luật Hình sự Việt Nam, khái niệm 'cấu thành tội phạm' được hiểu chính xác là gì?",
+        options: [
+          "Tổng hợp các dấu hiệu pháp lý đặc trưng của một loại tội phạm được quy định trong luật hình sự.",
+          "Tổng hợp các hậu quả thiệt hại thực tế phát sinh từ một hành vi vi phạm pháp luật hình sự.",
+          "Tổng hợp các căn cứ pháp lý để Hội đồng xét xử quyết định mức hình phạt cho người phạm tội.",
+          "Tổng hợp các đặc điểm nhân thân và hoàn cảnh gia đình của người thực hiện hành vi phạm tội."
+        ],
+        answer: 0,
+        explain: "Cấu thành tội phạm là tổng hợp những dấu hiệu chung có tính đặc trưng cho một loại tội phạm cụ thể được quy định trong Bộ luật Hình sự."
+      },
+      {
+        id: "LHS_024",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Nhận biết",
+        q: "Một cấu thành tội phạm đầy đủ được hợp thành bởi bao nhiêu yếu tố cơ bản theo lý luận Luật Hình sự?",
+        options: [
+          "Hai yếu tố cơ bản là hành vi khách quan nguy hiểm và hậu quả thiệt hại thực tế xảy ra.",
+          "Ba yếu tố cơ bản là chủ thể thực hiện hành vi, khách thể bị xâm hại và lỗi của người phạm tội.",
+          "Bốn yếu tố cơ bản là khách thể, mặt khách quan, chủ thể và mặt chủ quan của tội phạm.",
+          "Năm yếu tố cơ bản là chủ thể, khách thể, động cơ, mục đích và hậu quả nguy hiểm cho xã hội."
+        ],
+        answer: 2,
+        explain: "Mọi cấu thành tội phạm đều gồm 4 yếu tố: Khách thể của tội phạm, Mặt khách quan của tội phạm, Chủ thể của tội phạm và Mặt chủ quan của tội phạm."
+      },
+      {
+        id: "LHS_025",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Yếu tố 'khách thể của tội phạm' trong cấu thành tội phạm được xác định chính xác là nội dung nào?",
+        options: [
+          "Con người cụ thể hoặc tài sản vật chất trực tiếp chịu sự tác động vật lý của hành vi phạm tội.",
+          "Quan hệ xã hội được luật hình sự bảo vệ và bị hành vi phạm tội xâm hại hoặc đe dọa xâm hại.",
+          "Công cụ, phương tiện phạm tội được người thực hiện hành vi sử dụng để gây ra thiệt hại.",
+          "Hậu quả biến đổi xấu về vật chất hoặc tinh thần phát sinh từ hành vi nguy hiểm cho xã hội."
+        ],
+        answer: 1,
+        explain: "Khách thể của tội phạm là quan hệ xã hội được Luật Hình sự bảo vệ và bị tội phạm xâm hại (Điều 8 BLHS)."
+      },
+      {
+        id: "LHS_026",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "Trong vụ án A lén lút lấy trộm chiếc xe máy của B đang dựng trước cửa nhà, khách thể trực tiếp bị xâm hại là gì?",
+        options: [
+          "Quan hệ sở hữu tài sản của công dân được pháp luật hình sự ghi nhận và bảo vệ.",
+          "Chiếc xe máy cụ thể của B bị người phạm tội lén lút dịch chuyển ra khỏi nơi quản lý.",
+          "Bản thân anh B với tư cách là người đang trực tiếp quản lý, sử dụng chiếc xe máy đó.",
+          "Trật tự quản lý hành chính của chính quyền địa phương tại khu vực xảy ra vụ trộm cắp."
+        ],
+        answer: 0,
+        explain: "Quan hệ sở hữu tài sản là khách thể bị xâm hại; còn chiếc xe máy là đối tượng tác động của tội trộm cắp tài sản."
+      },
+      {
+        id: "LHS_027",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Điểm khác biệt cơ bản giữa 'đối tượng tác động của tội phạm' và 'khách thể của tội phạm' nằm ở chỗ nào?",
+        options: [
+          "Đối tượng tác động là quan hệ xã hội được bảo vệ, còn khách thể là hậu quả thiệt hại xảy ra.",
+          "Đối tượng tác động là hình thức lỗi của chủ thể, còn khách thể là mục đích của người phạm tội.",
+          "Đối tượng tác động là chủ thể thực hiện tội phạm, còn khách thể là công cụ, phương tiện gây án.",
+          "Đối tượng tác động là bộ phận của khách thể bị tác động, còn khách thể là quan hệ xã hội bị xâm hại."
+        ],
+        answer: 3,
+        explain: "Đối tượng tác động là bộ phận cụ thể của khách thể (con người, đối tượng vật chất, hoạt động bình thường của chủ thể) mà hành vi phạm tội tác động trực tiếp vào để gây thiệt hại cho quan hệ xã hội (khách thể)."
+      },
+      {
+        id: "LHS_028",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Nhận biết",
+        q: "Yếu tố 'mặt khách quan của tội phạm' bao gồm những dấu hiệu biểu hiện bên ngoài nào sau đây?",
+        options: [
+          "Hình thức lỗi cố ý hoặc vô ý, động cơ thúc đẩy và mục đích đạt được của người phạm tội.",
+          "Năng lực trách nhiệm hình sự, độ tuổi luật định và nhân thân của người thực hiện hành vi.",
+          "Hành vi nguy hiểm, hậu quả, mối quan hệ nhân quả và các dấu hiệu khách quan khác.",
+          "Các quan hệ xã hội quan trọng, quyền sở hữu và lợi ích hợp pháp được nhà nước bảo vệ."
+        ],
+        answer: 2,
+        explain: "Mặt khách quan gồm: hành vi khách quan (dấu hiệu bắt buộc), hậu quả nguy hiểm cho xã hội, mối quan hệ nhân quả giữa hành vi và hậu quả, cùng các dấu hiệu khác (thời gian, địa điểm, công cụ, phương tiện, thủ đoạn...)."
+      },
+      {
+        id: "LHS_029",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Nhận biết",
+        q: "Nhóm dấu hiệu nào sau đây thuộc yếu tố 'mặt chủ quan của tội phạm' trong cấu thành tội phạm?",
+        options: [
+          "Công cụ, phương tiện, thủ đoạn và hoàn cảnh không gian, thời gian thực hiện hành vi.",
+          "Lỗi của người phạm tội, động cơ phạm tội và mục đích phạm tội của chủ thể.",
+          "Hành vi nguy hiểm cho xã hội, hậu quả thực tế và mối quan hệ nhân quả tất yếu.",
+          "Độ tuổi chịu trách nhiệm hình sự và tình trạng năng lực nhận thức của cá nhân."
+        ],
+        answer: 1,
+        explain: "Mặt chủ quan là diễn biến tâm lý bên trong của người phạm tội, bao gồm: Lỗi (bắt buộc), Động cơ và Mục đích phạm tội."
+      },
+      {
+        id: "LHS_030",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Nhận biết",
+        q: "Đối với chủ thể là cá nhân, điều kiện pháp lý bắt buộc để trở thành chủ thể của tội phạm là gì?",
+        options: [
+          "Đạt độ tuổi chịu trách nhiệm hình sự theo luật định và có năng lực trách nhiệm hình sự.",
+          "Có năng lực hành vi dân sự đầy đủ và có khả năng tài chính để bồi thường thiệt hại.",
+          "Có quốc tịch Việt Nam, có nơi cư trú rõ ràng và có đầy đủ quyền công dân theo Hiến pháp.",
+          "Có trình độ nhận thức xã hội bình thường và giữ vị trí công tác nhất định trong tổ chức."
+        ],
+        answer: 0,
+        explain: "Chủ thể cá nhân của tội phạm phải thỏa mãn đồng thời hai điều kiện: Đạt độ tuổi chịu TNHS (Điều 12 BLHS) và Có năng lực TNHS (không rơi vào tình trạng mất khả năng nhận thức/điều khiển hành vi theo Điều 21)."
+      },
+      {
+        id: "LHS_031",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Nhận biết",
+        q: "Trong cấu trúc 4 yếu tố của cấu thành tội phạm, dấu hiệu 'lỗi' của người phạm tội được xếp vào yếu tố nào?",
+        options: [
+          "Yếu tố khách thể của tội phạm.",
+          "Yếu tố chủ thể của tội phạm.",
+          "Yếu tố mặt khách quan của tội phạm.",
+          "Yếu tố mặt chủ quan của tội phạm."
+        ],
+        answer: 3,
+        explain: "Lỗi là thái độ tâm lý của người phạm tội đối với hành vi nguy hiểm và hậu quả do hành vi đó gây ra, thuộc mặt chủ quan của tội phạm."
+      },
+      {
+        id: "LHS_032",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "A dùng dao nhọn đâm nhiều nhát vào vùng trọng yếu của B nhằm tước đoạt tính mạng. Hành vi 'dùng dao đâm' thuộc yếu tố nào?",
+        options: [
+          "Yếu tố khách thể của tội phạm.",
+          "Yếu tố mặt khách quan của tội phạm.",
+          "Yếu tố chủ thể của tội phạm.",
+          "Yếu tố mặt chủ quan của tội phạm."
+        ],
+        answer: 1,
+        explain: "Hành vi dùng dao đâm là biểu hiện hoạt động vật chất ra thế giới bên ngoài, thuộc mặt khách quan của tội phạm."
+      },
+      {
+        id: "LHS_033",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "Trong tội cướp tài sản, việc người phạm tội dùng vũ lực ngay tức khắc nhằm chiếm đoạt tài sản thì 'ý định chiếm đoạt' thể hiện nội dung nào?",
+        options: [
+          "Khách thể trực tiếp của tội phạm.",
+          "Hành vi khách quan thuộc mặt khách quan.",
+          "Mục đích phạm tội thuộc mặt chủ quan.",
+          "Đối tượng tác động thuộc mặt khách quan."
+        ],
+        answer: 2,
+        explain: "Mục đích chiếm đoạt tài sản là kết quả trong ý thức mà người phạm tội mong muốn đạt tới khi dùng vũ lực, thuộc mặt chủ quan và là dấu hiệu bắt buộc của tội cướp tài sản (Điều 168 BLHS)."
+      },
+      {
+        id: "LHS_034",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "A đưa ra thông tin giả mạo về dự án bất động sản nhằm làm B tin tưởng giao 500 triệu đồng. 'Thủ đoạn gian dối' của A thuộc yếu tố nào?",
+        options: [
+          "Mặt khách quan của tội phạm.",
+          "Mặt chủ quan của tội phạm.",
+          "Yếu tố chủ thể đặc biệt của tội phạm.",
+          "Khách thể trực tiếp của tội phạm."
+        ],
+        answer: 0,
+        explain: "Thủ đoạn gian dối là phương thức thực hiện hành vi khách quan của tội lừa đảo chiếm đoạt tài sản (Điều 174 BLHS), thuộc mặt khách quan."
+      },
+      {
+        id: "LHS_035",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một người có năng lực nhận thức bình thường nhưng chưa đạt độ tuổi luật định đối với tội danh cụ thể. Nhận định nào sau đây chính xác?",
+        options: [
+          "Vẫn phải chịu trách nhiệm hình sự vì người đó đã có đầy đủ khả năng nhận thức hành vi.",
+          "Vẫn phải chịu trách nhiệm hình sự nếu hành vi gây ra hậu quả thiệt hại đặc biệt lớn.",
+          "Vẫn phải chịu trách nhiệm hình sự nếu hành vi được thực hiện với lỗi cố ý trực tiếp.",
+          "Không phải chịu trách nhiệm hình sự vì chưa thỏa mãn đồng thời điều kiện tuổi theo luật định."
+        ],
+        answer: 3,
+        explain: "Chủ thể tội phạm bắt buộc phải thỏa mãn ĐỒNG THỜI cả độ tuổi chịu TNHS (Điều 12) và năng lực TNHS. Thiếu một trong hai điều kiện đều không thể truy cứu TNHS."
+      },
+      {
+        id: "LHS_036",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "Trong vụ án cố ý gây thương tích theo Điều 134 BLHS, tỷ lệ tổn thương cơ thể 35% của nạn nhân được xem xét thuộc nội dung nào?",
+        options: [
+          "Dấu hiệu đặc trưng của chủ thể thực hiện hành vi phạm tội.",
+          "Dấu hiệu hậu quả thuộc mặt khách quan của tội phạm.",
+          "Dấu hiệu động cơ thuộc mặt chủ quan của tội phạm.",
+          "Dấu hiệu khách thể là quan hệ nhân thân được bảo vệ."
+        ],
+        answer: 1,
+        explain: "Tỷ lệ tổn thương cơ thể của nạn nhân là sự biến đổi thiệt hại thực tế trên đối tượng tác động, thuộc dấu hiệu hậu quả trong mặt khách quan của tội phạm."
+      },
+      {
+        id: "LHS_037",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "Do ghen tuông và mâu thuẫn tình cảm cá nhân, A đã cố ý gây thương tích cho B. Tình tiết 'mâu thuẫn tình cảm cá nhân' thuộc phương diện nào?",
+        options: [
+          "Đối tượng tác động của tội phạm.",
+          "Hậu quả nguy hiểm cho xã hội.",
+          "Động cơ phạm tội thuộc mặt chủ quan.",
+          "Mối quan hệ nhân quả khách quan."
+        ],
+        answer: 2,
+        explain: "Động cơ phạm tội là động lực tâm lý bên trong thúc đẩy người phạm tội thực hiện hành vi nguy hiểm cho xã hội, thuộc mặt chủ quan."
+      },
+      {
+        id: "LHS_038",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Nhận biết",
+        q: "Các yếu tố như thời gian, địa điểm, công cụ, phương tiện và hoàn cảnh thực hiện hành vi được xếp vào nhóm dấu hiệu nào?",
+        options: [
+          "Nhóm dấu hiệu thuộc mặt khách quan của tội phạm.",
+          "Nhóm dấu hiệu thuộc mặt chủ quan của tội phạm.",
+          "Nhóm dấu hiệu thuộc yếu tố chủ thể của tội phạm.",
+          "Nhóm dấu hiệu thuộc yếu tố khách thể của tội phạm."
+        ],
+        answer: 0,
+        explain: "Thời gian, địa điểm, công cụ, phương tiện, thủ đoạn phạm tội là các dấu hiệu biểu hiện bên ngoài của tội phạm, thuộc mặt khách quan."
+      },
+      {
+        id: "LHS_039",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Mối quan hệ nhân quả trong mặt khách quan của cấu thành tội phạm phản ánh mối liên hệ tất yếu giữa hai yếu tố nào?",
+        options: [
+          "Mối liên hệ giữa động cơ thúc đẩy và mục đích đạt được của người phạm tội.",
+          "Mối liên hệ giữa đặc điểm nhân thân chủ thể và đối tượng tác động của tội phạm.",
+          "Mối liên hệ giữa hình thức lỗi cố ý và năng lực trách nhiệm hình sự của cá nhân.",
+          "Mối liên hệ giữa hành vi nguy hiểm cho xã hội và hậu quả thiệt hại thực tế xảy ra."
+        ],
+        answer: 3,
+        explain: "Quan hệ nhân quả trong Luật Hình sự đòi hỏi hành vi trái pháp luật phải xảy ra trước hậu quả về mặt thời gian và chứa đựng khả năng thực tế làm phát sinh hậu quả đó."
+      },
+      {
+        id: "LHS_040",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "A chĩa súng bắn vào B ở cự ly gần nhưng viên đạn sượt qua vai B do B kịp thời cúi xuống tránh. Để định tội danh cho A cần đánh giá yếu tố nào?",
+        options: [
+          "Chỉ căn cứ vào tỷ lệ thương tích thực tế trên vai B để xử lý tội cố ý gây thương tích.",
+          "Đánh giá đồng thời ý thức chủ quan (mục đích tước đoạt tính mạng) và hành vi khách quan.",
+          "Chỉ căn cứ vào nguồn gốc hợp pháp hay trái phép của khẩu súng mà A đã sử dụng.",
+          "Chỉ căn cứ vào việc nạn nhân B có làm đơn yêu cầu khởi tố vụ án hình sự hay không."
+        ],
+        answer: 1,
+        explain: "Định tội danh phải căn cứ vào cả ý thức chủ quan (mục đích giết người) lẫn hành vi khách quan nguy hiểm (bắn vào vùng trọng yếu ở cự ly gần), qua đó xác định A phạm tội giết người chưa đạt (Điều 123, Điều 15 BLHS)."
+      },
+      {
+        id: "LHS_041",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Dấu hiệu nào sau đây KHÔNG mặc nhiên là dấu hiệu định tội bắt buộc trong mọi cấu thành tội phạm cơ bản?",
+        options: [
+          "Khách thể là quan hệ xã hội được luật hình sự bảo vệ.",
+          "Mặt chủ quan với hình thức lỗi cố ý hoặc vô ý luật định.",
+          "Động cơ phạm tội và mục đích phạm tội của người thực hiện.",
+          "Chủ thể đáp ứng đầy đủ điều kiện về độ tuổi và năng lực TNHS."
+        ],
+        answer: 2,
+        explain: "Lỗi là dấu hiệu bắt buộc trong mọi cấu thành tội phạm, còn động cơ và mục đích chỉ là dấu hiệu bắt buộc ở một số tội danh cụ thể (như cướp tài sản, trộm cắp tài sản phải có mục đích chiếm đoạt)."
+      },
+      {
+        id: "LHS_042",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một người cố ý đập phá tài sản của hàng xóm. Để kết luận đầy đủ hành vi đó cấu thành tội hủy hoại tài sản (Điều 178) cần xem xét điều gì?",
+        options: [
+          "Chỉ cần xem xét hành vi dùng búa đập phá và thái độ hung hăng của người thực hiện.",
+          "Chỉ cần xem xét giá trị định giá tài sản bị hư hỏng từ 2 triệu đồng trở lên trên thực tế.",
+          "Chỉ cần xem xét mâu thuẫn láng giềng trước đó và quan hệ giữa hai bên đương sự.",
+          "Xem xét đầy đủ cả 4 yếu tố: khách thể, mặt khách quan, chủ thể và mặt chủ quan."
+        ],
+        answer: 3,
+        explain: "Cấu thành tội phạm là cơ sở pháp lý duy nhất của trách nhiệm hình sự; thiếu bất kỳ yếu tố nào trong 4 yếu tố đều không cấu thành tội phạm."
+      },
+      {
+        id: "LHS_043",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "Tội phạm có 'cấu thành hình thức' khác với tội phạm có 'cấu thành vật chất' ở thời điểm tội phạm hoàn thành như thế nào?",
+        options: [
+          "Cấu thành hình thức hoàn thành khi người phạm tội thực hiện xong hành vi mô tả trong luật.",
+          "Cấu thành hình thức chỉ hoàn thành khi hậu quả thiệt hại vật chất thực tế đã phát sinh đầy đủ.",
+          "Cấu thành hình thức không bao giờ có giai đoạn chuẩn bị phạm tội và phạm tội chưa đạt.",
+          "Cấu thành hình thức chỉ áp dụng đối với nhóm tội phạm do người phạm tội thực hiện với lỗi vô ý."
+        ],
+        answer: 0,
+        explain: "Tội phạm có cấu thành hình thức chỉ quy định dấu hiệu hành vi khách quan (không quy định hậu quả là dấu hiệu bắt buộc), nên tội phạm hoàn thành ngay khi thực hiện hành vi đó (ví dụ: tội cướp tài sản, tội hiếp dâm)."
+      },
+      {
+        id: "LHS_044",
+        topic: "Cấu thành tội phạm",
+        difficulty: "Vận dụng",
+        q: "Khi một người lợi dụng chức vụ, quyền hạn được giao để chiếm đoạt tài sản của cơ quan, yếu tố 'người có chức vụ, quyền hạn' thuộc dấu hiệu nào?",
+        options: [
+          "Dấu hiệu chủ thể đặc biệt của tội phạm (bên cạnh độ tuổi và năng lực trách nhiệm hình sự).",
+          "Dấu hiệu khách thể trực tiếp của nhóm tội phạm xâm phạm hoạt động đúng đắn của cơ quan.",
+          "Dấu hiệu hoàn cảnh khách quan thuộc mặt khách quan của cấu thành tội phạm tham nhũng.",
+          "Dấu hiệu động cơ vụ lợi thuộc mặt chủ quan của người thực hiện hành vi chiếm đoạt."
+        ],
+        answer: 0,
+        explain: "Trong các tội phạm về chức vụ (như tham ô tài sản - Điều 353), ngoài điều kiện tuổi và năng lực TNHS, chủ thể còn phải có dấu hiệu đặc biệt là 'người có chức vụ, quyền hạn'."
+      },
+
+      // ================= CHỦ ĐỀ 3: PHÂN LOẠI TỘI PHẠM (20 câu) =================
+      {
+        id: "LHS_045",
+        topic: "Phân loại tội phạm",
+        difficulty: "Nhận biết",
+        q: "Theo Điều 9 Bộ luật Hình sự 2015, căn cứ nền tảng để phân loại các tội phạm thành từng nhóm khác nhau là gì?",
+        options: [
+          "Mức độ thiệt hại vật chất thực tế và đặc điểm nhân thân của người thực hiện hành vi.",
+          "Tính chất và mức độ nguy hiểm cho xã hội của hành vi phạm tội được quy định trong luật.",
+          "Động cơ thực hiện hành vi và thái độ ăn năn, hối cải của bị cáo tại phiên tòa xét xử.",
+          "Mức hình phạt tù cụ thể mà Hội đồng xét xử tuyên áp dụng trong bản án sơ thẩm."
+        ],
+        answer: 1,
+        explain: "Khoản 1 Điều 9 BLHS 2015: Căn cứ vào tính chất và mức độ nguy hiểm cho xã hội của hành vi phạm tội được quy định trong Bộ luật này, tội phạm được phân thành 04 loại."
+      },
+      {
+        id: "LHS_046",
+        topic: "Phân loại tội phạm",
+        difficulty: "Nhận biết",
+        q: "Theo quy định tại Điều 9 Bộ luật Hình sự hiện hành, tội phạm do cá nhân thực hiện được phân chia thành bao nhiêu loại?",
+        options: [
+          "Hai loại: tội phạm ít nghiêm trọng và tội phạm đặc biệt nghiêm trọng.",
+          "Ba loại: tội phạm ít nghiêm trọng, tội phạm nghiêm trọng và tội phạm rất nghiêm trọng.",
+          "Bốn loại: ít nghiêm trọng, nghiêm trọng, rất nghiêm trọng và đặc biệt nghiêm trọng.",
+          "Năm loại: vi phạm hình sự, ít nghiêm trọng, nghiêm trọng, rất nghiêm trọng và đặc biệt."
+        ],
+        answer: 2,
+        explain: "Điều 9 BLHS phân loại tội phạm thành 4 loại: (1) Tội phạm ít nghiêm trọng, (2) Tội phạm nghiêm trọng, (3) Tội phạm rất nghiêm trọng, (4) Tội phạm đặc biệt nghiêm trọng."
+      },
+      {
+        id: "LHS_047",
+        topic: "Phân loại tội phạm",
+        difficulty: "Nhận biết",
+        q: "Tội phạm ít nghiêm trọng là tội phạm có tính chất và mức độ nguy hiểm không lớn mà mức cao nhất của khung hình phạt là bao nhiêu?",
+        options: [
+          "Phạt tiền, phạt cải tạo không giam giữ hoặc phạt tù có thời hạn đến 03 năm.",
+          "Phạt tù có thời hạn từ trên 03 năm đến 07 năm theo khung hình phạt áp dụng.",
+          "Phạt tù có thời hạn từ trên 07 năm đến 15 năm theo quy định của Bộ luật Hình sự.",
+          "Phạt tù có thời hạn từ trên 15 năm đến 20 năm hoặc áp dụng hình phạt tù chung thân."
+        ],
+        answer: 0,
+        explain: "Điểm a khoản 1 Điều 9 BLHS: Tội phạm ít nghiêm trọng là tội phạm có tính chất và mức độ nguy hiểm cho xã hội không lớn mà mức cao nhất của khung hình phạt do Bộ luật này quy định đối với tội ấy là phạt tiền, phạt cải tạo không giam giữ hoặc phạt tù đến 03 năm."
+      },
+      {
+        id: "LHS_048",
+        topic: "Phân loại tội phạm",
+        difficulty: "Nhận biết",
+        q: "Theo điểm b khoản 1 Điều 9 Bộ luật Hình sự, tội phạm nghiêm trọng có mức cao nhất của khung hình phạt được xác định như thế nào?",
+        options: [
+          "Phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù có thời hạn đến 03 năm.",
+          "Phạt tù có thời hạn từ trên 07 năm đến 15 năm theo khung hình phạt tương ứng.",
+          "Phạt tù có thời hạn từ trên 15 năm đến 20 năm, tù chung thân hoặc tử hình.",
+          "Phạt tù có thời hạn từ trên 03 năm đến 07 năm theo quy định của Bộ luật Hình sự."
+        ],
+        answer: 3,
+        explain: "Điểm b khoản 1 Điều 9 BLHS: Tội phạm nghiêm trọng là tội phạm có tính chất và mức độ nguy hiểm cho xã hội lớn mà mức cao nhất của khung hình phạt... là từ trên 03 năm đến 07 năm tù."
+      },
+      {
+        id: "LHS_049",
+        topic: "Phân loại tội phạm",
+        difficulty: "Nhận biết",
+        q: "Tội phạm rất nghiêm trọng có mức cao nhất của khung hình phạt do Bộ luật Hình sự quy định nằm trong khoảng nào?",
+        options: [
+          "Phạt tiền, cải tạo không giam giữ hoặc phạt tù có thời hạn tối đa đến 03 năm.",
+          "Phạt tù có thời hạn từ trên 03 năm đến tối đa 07 năm theo khung hình phạt luật định.",
+          "Phạt tù có thời hạn từ trên 07 năm đến 15 năm theo quy định của Bộ luật Hình sự.",
+          "Phạt tù có thời hạn từ trên 15 năm đến 20 năm, hình phạt tù chung thân hoặc tử hình."
+        ],
+        answer: 2,
+        explain: "Điểm c khoản 1 Điều 9 BLHS: Tội phạm rất nghiêm trọng là tội phạm có tính chất và mức độ nguy hiểm cho xã hội rất lớn mà mức cao nhất của khung hình phạt... là từ trên 07 năm đến 15 năm tù."
+      },
+      {
+        id: "LHS_050",
+        topic: "Phân loại tội phạm",
+        difficulty: "Nhận biết",
+        q: "Tội phạm đặc biệt nghiêm trọng được xác định khi mức cao nhất của khung hình phạt do Bộ luật Hình sự quy định là bao nhiêu?",
+        options: [
+          "Phạt tù có thời hạn từ trên 07 năm đến 15 năm theo khung hình phạt áp dụng.",
+          "Phạt tù từ trên 15 năm đến 20 năm, tù chung thân hoặc hình phạt tử hình.",
+          "Phạt tù có thời hạn từ trên 03 năm đến 07 năm theo quy định của điều luật.",
+          "Phạt tù có thời hạn từ 03 năm trở xuống hoặc áp dụng hình phạt tiền là chính."
+        ],
+        answer: 1,
+        explain: "Điểm d khoản 1 Điều 9 BLHS: Tội phạm đặc biệt nghiêm trọng là tội phạm... mà mức cao nhất của khung hình phạt do Bộ luật này quy định đối với tội ấy là từ trên 15 năm đến 20 năm tù, tù chung thân hoặc tử hình."
+      },
+      {
+        id: "LHS_051",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một khoản của điều luật quy định khung hình phạt từ 02 năm đến 05 năm tù. Hành vi thuộc khung này được phân loại là tội phạm gì?",
+        options: [
+          "Tội phạm ít nghiêm trọng vì mức khởi điểm của khung hình phạt chỉ là 02 năm tù.",
+          "Tội phạm rất nghiêm trọng vì hành vi xâm phạm trực tiếp đến khách thể quan trọng.",
+          "Tội phạm đặc biệt nghiêm trọng nếu người phạm tội có nhiều tình tiết tăng nặng.",
+          "Tội phạm nghiêm trọng vì mức cao nhất của khung hình phạt là 05 năm tù (trên 3 đến 7 năm)."
+        ],
+        answer: 3,
+        explain: "Phân loại tội phạm chỉ căn cứ vào MỨC CAO NHẤT của khung hình phạt được áp dụng. Mức cao nhất là 05 năm (nằm trong khoảng trên 03 năm đến 07 năm) => Tội phạm nghiêm trọng."
+      },
+      {
+        id: "LHS_052",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một khung hình phạt quy định mức phạt tù từ 05 năm đến 12 năm tù. Theo Điều 9 Bộ luật Hình sự, tội phạm này thuộc loại nào?",
+        options: [
+          "Tội phạm rất nghiêm trọng vì mức cao nhất của khung hình phạt là 12 năm tù.",
+          "Tội phạm nghiêm trọng vì mức khởi điểm của khung hình phạt là 05 năm tù.",
+          "Tội phạm đặc biệt nghiêm trọng vì thời hạn chấp hành án tù trên 10 năm.",
+          "Tội phạm ít nghiêm trọng nếu bị cáo được Tòa án tuyên mức án dưới 03 năm."
+        ],
+        answer: 0,
+        explain: "Mức cao nhất của khung hình phạt là 12 năm tù (thuộc khoảng từ trên 07 năm đến 15 năm tù) => Tội phạm rất nghiêm trọng."
+      },
+      {
+        id: "LHS_053",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một tội danh quy định khung hình phạt từ 10 năm đến 18 năm tù. Theo Điều 9 Bộ luật Hình sự, hành vi thuộc khung này là tội phạm gì?",
+        options: [
+          "Tội phạm ít nghiêm trọng nếu người phạm tội lần đầu và tự nguyện bồi thường.",
+          "Tội phạm nghiêm trọng vì mức tối thiểu của khung hình phạt là 10 năm tù.",
+          "Tội phạm đặc biệt nghiêm trọng vì mức cao nhất của khung là 18 năm tù (trên 15 năm).",
+          "Tội phạm rất nghiêm trọng vì chưa áp dụng đến hình phạt tù chung thân hoặc tử hình."
+        ],
+        answer: 2,
+        explain: "Mức cao nhất của khung hình phạt là 18 năm tù (nằm trong khoảng từ trên 15 năm đến 20 năm tù, tù chung thân hoặc tử hình) => Tội phạm đặc biệt nghiêm trọng."
+      },
+      {
+        id: "LHS_054",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một điều luật có mức cao nhất của khung hình phạt là đúng 20 năm tù. Tội phạm thuộc khung hình phạt này được phân loại là gì?",
+        options: [
+          "Tội phạm nghiêm trọng nếu Tòa án chỉ quyết định mức án cụ thể dưới 07 năm tù.",
+          "Tội phạm đặc biệt nghiêm trọng vì mức cao nhất của khung hình phạt là 20 năm tù.",
+          "Tội phạm rất nghiêm trọng vì mức hình phạt chưa chạm ngưỡng tù chung thân.",
+          "Tội phạm ít nghiêm trọng nếu người phạm tội là người chưa thành niên dưới 18 tuổi."
+        ],
+        answer: 1,
+        explain: "Theo điểm d khoản 1 Điều 9 BLHS, mức cao nhất của khung hình phạt từ trên 15 năm đến 20 năm tù thuộc loại tội phạm đặc biệt nghiêm trọng."
+      },
+      {
+        id: "LHS_055",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Khi phân loại tội phạm của một bị cáo cụ thể, nếu Tòa án tuyên mức án thấp hơn mức khởi điểm của khung hình phạt (theo Điều 54), ta căn cứ vào đâu?",
+        options: [
+          "Căn cứ vào mức án tù cụ thể mà Hội đồng xét xử đã tuyên trong bản án có hiệu lực.",
+          "Căn cứ vào thời gian chấp hành hình phạt thực tế của người bị kết án tại trại giam.",
+          "Căn cứ vào mức cao nhất của khung hình phạt được áp dụng theo quy định của điều luật.",
+          "Căn cứ vào mức hình phạt mà đại diện Viện kiểm sát đã đề nghị trong phần luận tội."
+        ],
+        answer: 2,
+        explain: "Việc Tòa án áp dụng Điều 54 quyết định hình phạt dưới mức thấp nhất của khung không làm thay đổi loại tội phạm; phân loại tội phạm vẫn căn cứ vào mức cao nhất của khung hình phạt được áp dụng."
+      },
+      {
+        id: "LHS_056",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Bị cáo X bị truy tố theo khoản có khung hình phạt từ 07 năm đến 15 năm tù, nhưng do có nhiều tình tiết giảm nhẹ nên Tòa chỉ tuyên 05 năm tù. X phạm tội loại gì?",
+        options: [
+          "Tội phạm rất nghiêm trọng vì mức cao nhất của khung hình phạt áp dụng là 15 năm tù.",
+          "Tội phạm nghiêm trọng vì mức hình phạt thực tế Tòa án tuyên là 05 năm tù giam.",
+          "Tội phạm ít nghiêm trọng vì bị cáo có nhân thân tốt và nhiều tình tiết giảm nhẹ.",
+          "Tội phạm đặc biệt nghiêm trọng vì mức tối thiểu của khung hình phạt đã là 07 năm tù."
+        ],
+        answer: 0,
+        explain: "Căn cứ vào mức cao nhất của khung hình phạt áp dụng là 15 năm tù (trên 07 đến 15 năm tù) => Tội phạm rất nghiêm trọng."
+      },
+      {
+        id: "LHS_057",
+        topic: "Phân loại tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Một điều luật trong Phần các tội phạm thường có nhiều khoản với các khung hình phạt khác nhau. Để phân loại tội phạm của hành vi cụ thể cần xét gì?",
+        options: [
+          "Luôn lấy mức cao nhất của khoản 1 (khung hình phạt cơ bản) để phân loại cho mọi trường hợp.",
+          "Lấy mức trung bình cộng của tất cả các khung hình phạt được quy định trong điều luật đó.",
+          "Lấy mức cao nhất của khung hình phạt nặng nhất có trong điều luật mà bị cáo bị truy tố.",
+          "Căn cứ vào mức cao nhất của khung hình phạt tương ứng được áp dụng đối với hành vi đó."
+        ],
+        answer: 3,
+        explain: "Mỗi khoản của điều luật quy định một khung hình phạt độc lập; hành vi phạm tội rơi vào khoản nào thì căn cứ mức cao nhất của khung hình phạt tại khoản đó để phân loại tội phạm."
+      },
+      {
+        id: "LHS_058",
+        topic: "Phân loại tội phạm",
+        difficulty: "Thông hiểu",
+        q: "Nhận định nào sau đây phân biệt chính xác nhất giữa 'loại tội phạm' và 'hình phạt cụ thể' đối với một người phạm tội?",
+        options: [
+          "Hai khái niệm này luôn đồng nhất với nhau vì cùng phản ánh mức độ nguy hiểm của hành vi.",
+          "Loại tội phạm xác định theo khung luật định; hình phạt cụ thể do Tòa án quyết định trong bản án.",
+          "Loại tội phạm xác định theo nhân thân bị cáo; hình phạt cụ thể xác định theo thiệt hại vật chất.",
+          "Loại tội phạm xác định theo mức án tuyên; hình phạt cụ thể xác định theo mức cao nhất của khung."
+        ],
+        answer: 1,
+        explain: "Loại tội phạm là sự phân loại mang tính định khung của nhà làm luật (Điều 9); còn hình phạt cụ thể là mức chế tài Tòa án cá thể hóa đối với từng bị cáo (Điều 50)."
+      },
+      {
+        id: "LHS_059",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một khung hình phạt có mức phạt tù từ 02 năm đến đúng 07 năm tù (mức cao nhất là 07 năm). Tội phạm thuộc khung này được xếp vào loại nào?",
+        options: [
+          "Thuộc tội phạm rất nghiêm trọng vì mức cao nhất đã chạm ngưỡng 07 năm tù giam.",
+          "Thuộc tội phạm ít nghiêm trọng vì không có hình phạt tù chung thân hoặc tử hình.",
+          "Thuộc tội phạm nghiêm trọng vì mức cao nhất nằm trong khoảng từ trên 03 đến 07 năm tù.",
+          "Thuộc tội phạm đặc biệt nghiêm trọng nếu người phạm tội thuộc trường hợp tái phạm."
+        ],
+        answer: 2,
+        explain: "Mốc 'đến 07 năm tù' (bao gồm cả đúng 07 năm tù) thuộc điểm b khoản 1 Điều 9 BLHS => Tội phạm nghiêm trọng. Chỉ khi 'trên 07 năm' (ví dụ 08 năm, 10 năm) mới là rất nghiêm trọng."
+      },
+      {
+        id: "LHS_060",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một khung hình phạt có mức phạt tù từ 01 năm đến đúng 03 năm tù (mức cao nhất là 03 năm). Tội phạm này thuộc loại nào?",
+        options: [
+          "Tội phạm ít nghiêm trọng vì mức cao nhất của khung hình phạt là đến 03 năm tù.",
+          "Tội phạm nghiêm trọng vì đã chạm ngưỡng 03 năm tù giam theo quy định của luật.",
+          "Tội phạm rất nghiêm trọng nếu hành vi được thực hiện với lỗi cố ý trực tiếp.",
+          "Tội phạm đặc biệt nghiêm trọng nếu đối tượng bị xâm hại là người dưới 16 tuổi."
+        ],
+        answer: 0,
+        explain: "Điểm a khoản 1 Điều 9 BLHS quy định mức cao nhất 'đến 03 năm' (bao gồm cả đúng 03 năm tù) thuộc loại tội phạm ít nghiêm trọng."
+      },
+      {
+        id: "LHS_061",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Theo khoản 2 Điều 9 Bộ luật Hình sự 2015 (sửa đổi 2017), việc phân loại tội phạm đối với pháp nhân thương mại căn cứ vào tiêu chí nào?",
+        options: [
+          "Căn cứ vào tổng doanh thu hàng năm của pháp nhân thương mại tại thời điểm phạm tội.",
+          "Căn cứ vào tính chất và mức độ nguy hiểm cho xã hội của hành vi phạm tội theo khoản 1 Điều 9.",
+          "Căn cứ vào mức phạt tiền cao nhất được quy định riêng tại Điều 77 Bộ luật Hình sự.",
+          "Căn cứ vào số lượng cá nhân giữ chức vụ quản lý trong pháp nhân thương mại tham gia gây án."
+        ],
+        answer: 1,
+        explain: "Khoản 2 Điều 9 BLHS 2015 (sửa đổi 2017): Tội phạm do pháp nhân thương mại thực hiện được phân loại căn cứ vào tính chất và mức độ nguy hiểm cho xã hội của hành vi phạm tội theo quy định tại khoản 1 Điều này và quy định tương ứng đối với các tội phạm được quy định tại Điều 76 của Bộ luật này."
+      },
+      {
+        id: "LHS_062",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Việc phân loại chính xác tội phạm theo Điều 9 có ý nghĩa pháp lý trực tiếp đối với chế định nào sau đây trong Bộ luật Hình sự?",
+        options: [
+          "Xác định thời hiệu truy cứu trách nhiệm hình sự, điều kiện xóa án tích và phạm vi tuổi chịu TNHS.",
+          "Xác định thẩm quyền giải quyết tranh chấp bồi thường thiệt hại ngoài hợp đồng theo Bộ luật Dân sự.",
+          "Xác định mức án phí hành chính sơ thẩm mà đương sự phải nộp tại cơ quan thi hành án dân sự.",
+          "Xác định thời hiệu khởi kiện yêu cầu tuyên bố hợp đồng dân sự vô hiệu do bị lừa dối, đe dọa."
+        ],
+        answer: 0,
+        explain: "Phân loại tội phạm theo Điều 9 là cơ sở để xác định nhiều chế định quan trọng của BLHS như: độ tuổi chịu TNHS (Điều 12), chuẩn bị phạm tội (Điều 14), thời hiệu truy cứu TNHS (Điều 27), xóa án tích (Điều 70)..."
+      },
+      {
+        id: "LHS_063",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một khung hình phạt quy định mức phạt tù từ 08 năm đến 15 năm tù (mức cao nhất là đúng 15 năm). Tội phạm thuộc khung này là loại gì?",
+        options: [
+          "Tội phạm đặc biệt nghiêm trọng vì mức khởi điểm đã vượt quá ngưỡng 07 năm tù.",
+          "Tội phạm rất nghiêm trọng vì mức cao nhất của khung là đến 15 năm tù.",
+          "Tội phạm nghiêm trọng nếu người phạm tội được áp dụng tình tiết giảm nhẹ đặc biệt.",
+          "Tội phạm ít nghiêm trọng nếu người phạm tội tự nguyện nộp lại toàn bộ thu lợi bất chính."
+        ],
+        answer: 1,
+        explain: "Điểm c khoản 1 Điều 9 BLHS quy định mức cao nhất của khung hình phạt 'từ trên 07 năm đến 15 năm tù' (bao gồm đúng 15 năm) là tội phạm rất nghiêm trọng."
+      },
+      {
+        id: "LHS_064",
+        topic: "Phân loại tội phạm",
+        difficulty: "Vận dụng",
+        q: "Một khung hình phạt chỉ quy định hình phạt cải tạo không giam giữ đến 03 năm hoặc phạt tiền từ 50 triệu đến 200 triệu đồng. Đây là tội phạm gì?",
+        options: [
+          "Không phải là tội phạm mà chỉ là vi phạm hành chính vì không quy định hình phạt tù.",
+          "Tội phạm nghiêm trọng vì mức phạt tiền tối đa lên tới 200 triệu đồng theo luật định.",
+          "Tội phạm ít nghiêm trọng vì mức cao nhất của khung hình phạt là phạt tiền hoặc cải tạo không giam giữ.",
+          "Tội phạm rất nghiêm trọng nếu chủ thể thực hiện hành vi là pháp nhân thương mại."
+        ],
+        answer: 2,
+        explain: "Theo điểm a khoản 1 Điều 9 BLHS, tội phạm có mức cao nhất của khung hình phạt là phạt tiền, phạt cải tạo không giam giữ hoặc phạt tù đến 03 năm đều thuộc loại tội phạm ít nghiêm trọng."
+      },
+
+      // ================= CHỦ ĐỀ 4: HÌNH PHẠT TRONG LUẬT HÌNH SỰ (24 câu) =================
+      {
+        id: "LHS_065",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo Điều 30 Bộ luật Hình sự 2015, hình phạt được định nghĩa chính xác nhất là biện pháp như thế nào?",
+        options: [
+          "Biện pháp cưỡng chế nghiêm khắc nhất của Nhà nước do Tòa án quyết định áp dụng đối với người hoặc pháp nhân thương mại phạm tội.",
+          "Biện pháp quản lý hành chính do cơ quan công an áp dụng đối với mọi tổ chức, cá nhân có hành vi vi phạm pháp luật.",
+          "Biện pháp bồi thường thiệt hại dân sự do người phạm tội tự nguyện thực hiện nhằm khắc phục hậu quả cho người bị hại.",
+          "Biện pháp giáo dục phòng ngừa xã hội do chính quyền địa phương và gia đình áp dụng đối với người có hành vi sai trái."
+        ],
+        answer: 0,
+        explain: "Điều 30 BLHS 2015: Hình phạt là biện pháp cưỡng chế nghiêm khắc nhất của Nhà nước được quy định trong Bộ luật này, do Tòa án quyết định áp dụng đối với người hoặc pháp nhân thương mại phạm tội nhằm tước bỏ hoặc hạn chế quyền, lợi ích của người, pháp nhân thương mại đó."
+      },
+      {
+        id: "LHS_066",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo quy định của Hiến pháp và Bộ luật Hình sự Việt Nam, cơ quan duy nhất có thẩm quyền quyết định áp dụng hình phạt là cơ quan nào?",
+        options: [
+          "Cơ quan Cảnh sát điều tra các cấp.",
+          "Viện kiểm sát nhân dân các cấp.",
+          "Tòa án nhân dân có thẩm quyền.",
+          "Ủy ban nhân dân cấp tỉnh hoặc huyện."
+        ],
+        answer: 2,
+        explain: "Chỉ có Tòa án mới có quyền xét xử và quyết định áp dụng hình phạt đối với người hoặc pháp nhân thương mại phạm tội (Điều 30 BLHS)."
+      },
+      {
+        id: "LHS_067",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Theo Điều 31 Bộ luật Hình sự, mục đích của hình phạt trong Luật Hình sự Việt Nam được xác định toàn diện như thế nào?",
+        options: [
+          "Chỉ nhằm mục đích trừng trị nghiêm khắc người phạm tội và cách ly vĩnh viễn họ khỏi đời sống xã hội.",
+          "Chỉ nhằm mục đích buộc người phạm tội bồi thường đầy đủ thiệt hại vật chất và tinh thần cho người bị hại.",
+          "Chỉ nhằm mục đích cảm hóa, giáo dục người phạm tội mà không đặt ra yêu cầu răn đe, phòng ngừa chung.",
+          "Vừa trừng trị, giáo dục người, pháp nhân thương mại phạm tội, vừa phòng ngừa tội phạm trong toàn xã hội."
+        ],
+        answer: 3,
+        explain: "Điều 31 BLHS: Hình phạt không chỉ nhằm trừng trị người, pháp nhân thương mại phạm tội mà còn giáo dục họ ý thức tuân theo pháp luật và các quy tắc của cuộc sống, ngăn ngừa họ phạm tội mới; đồng thời giáo dục người, pháp nhân thương mại khác tôn trọng pháp luật, phòng ngừa và đấu tranh chống tội phạm."
+      },
+      {
+        id: "LHS_068",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo khoản 1 Điều 32 Bộ luật Hình sự, hệ thống các hình phạt chính áp dụng đối với người phạm tội gồm đầy đủ những loại nào?",
+        options: [
+          "Cảnh cáo, phạt tiền, cải tạo không giam giữ, trục xuất, tù có thời hạn, tù chung thân, tử hình.",
+          "Cảnh cáo, tước một số quyền công dân, cấm cư trú, quản chế, tù có thời hạn, tù chung thân.",
+          "Phạt tiền, buộc bồi thường thiệt hại, cải tạo không giam giữ, cấm hành nghề, tù chung thân.",
+          "Cảnh cáo, phạt tiền, cấm đảm nhiệm chức vụ, tịch thu tài sản, tù có thời hạn và tử hình."
+        ],
+        answer: 0,
+        explain: "Khoản 1 Điều 32 BLHS quy định 7 hình phạt chính đối với người phạm tội: (1) Cảnh cáo, (2) Phạt tiền, (3) Cải tạo không giam giữ, (4) Trục xuất, (5) Tù có thời hạn, (6) Tù chung thân, (7) Tử hình."
+      },
+      {
+        id: "LHS_069",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Nhóm hình phạt nào sau đây chỉ thuộc hệ thống hình phạt bổ sung đối với người phạm tội theo khoản 2 Điều 32 Bộ luật Hình sự?",
+        options: [
+          "Tù có thời hạn, hình phạt tù chung thân và hình phạt cải tạo không giam giữ.",
+          "Hình phạt cảnh cáo, hình phạt phạt tiền và hình phạt trục xuất trong mọi vụ án.",
+          "Cấm đảm nhiệm chức vụ, cấm hành nghề, cấm cư trú, quản chế và tịch thu tài sản.",
+          "Phạt tù có thời hạn, tử hình và buộc bồi thường toàn bộ thiệt hại cho bị hại."
+        ],
+        answer: 2,
+        explain: "Khoản 2 Điều 32 BLHS quy định 7 hình phạt bổ sung: Cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định; Cấm cư trú; Quản chế; Tước một số quyền công dân; Tịch thu tài sản; Phạt tiền (khi không áp dụng là hình phạt chính); Trục xuất (khi không áp dụng là hình phạt chính)."
+      },
+      {
+        id: "LHS_070",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Theo khoản 3 Điều 32 Bộ luật Hình sự, nguyên tắc áp dụng hình phạt chính và hình phạt bổ sung đối với mỗi tội phạm là gì?",
+        options: [
+          "Áp dụng một hình phạt chính và bắt buộc phải kèm theo ít nhất một hình phạt bổ sung.",
+          "Có thể áp dụng một hoặc nhiều hình phạt chính cùng với một hình phạt bổ sung duy nhất.",
+          "Có thể áp dụng nhiều hình phạt chính đồng thời nhưng không áp dụng hình phạt bổ sung.",
+          "Chỉ áp dụng một hình phạt chính và có thể áp dụng một hoặc nhiều hình phạt bổ sung."
+        ],
+        answer: 3,
+        explain: "Khoản 3 Điều 32 BLHS: Đối với mỗi tội phạm, người phạm tội chỉ bị áp dụng một hình phạt chính và có thể bị áp dụng một hoặc nhiều hình phạt bổ sung."
+      },
+      {
+        id: "LHS_071",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Theo Điều 34 Bộ luật Hình sự, hình phạt cảnh cáo được Tòa án áp dụng đối với đối tượng và điều kiện nào sau đây?",
+        options: [
+          "Người phạm tội nghiêm trọng có nhiều tình tiết tăng nặng trách nhiệm hình sự.",
+          "Người phạm tội ít nghiêm trọng và có nhiều tình tiết giảm nhẹ nhưng chưa đến mức miễn hình phạt.",
+          "Người phạm tội rất nghiêm trọng có nhân thân tốt và đã tự nguyện bồi thường thiệt hại.",
+          "Người phạm tội đặc biệt nghiêm trọng có thái độ thành khẩn khai báo, ăn năn hối cải."
+        ],
+        answer: 1,
+        explain: "Điều 34 BLHS: Cảnh cáo được áp dụng đối với người phạm tội ít nghiêm trọng và có nhiều tình tiết giảm nhẹ, nhưng chưa đến mức miễn hình phạt."
+      },
+      {
+        id: "LHS_072",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo Điều 36 Bộ luật Hình sự, thời hạn chấp hành hình phạt cải tạo không giam giữ được quy định trong khoảng nào?",
+        options: [
+          "Từ 03 tháng đến 02 năm theo quyết định của Tòa án.",
+          "Từ 01 năm đến 05 năm tùy theo mức độ nguy hiểm của hành vi.",
+          "Từ 06 tháng đến 03 năm đối với người phạm tội đủ điều kiện.",
+          "Từ 02 năm đến 07 năm đối với tội phạm nghiêm trọng do vô ý."
+        ],
+        answer: 2,
+        explain: "Khoản 1 Điều 36 BLHS: Cải tạo không giam giữ được áp dụng từ 06 tháng đến 03 năm đối với người phạm tội ít nghiêm trọng, phạm tội nghiêm trọng do Bộ luật này quy định..."
+      },
+      {
+        id: "LHS_073",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Trường hợp nào sau đây có thể được Tòa án xem xét áp dụng hình phạt cải tạo không giam giữ theo Điều 36 Bộ luật Hình sự?",
+        options: [
+          "Người phạm tội ít nghiêm trọng hoặc nghiêm trọng, có nơi làm việc ổn định hoặc nơi cư trú rõ ràng và không cần cách ly khỏi xã hội.",
+          "Người phạm tội đặc biệt nghiêm trọng nhưng có nhân thân tốt, phạm tội lần đầu và đã tự nguyện khắc phục toàn bộ hậu quả.",
+          "Người phạm tội rất nghiêm trọng do cố ý trực tiếp, có nơi làm việc ổn định và chưa từng bị xử phạt vi phạm hành chính.",
+          "Người phạm tội bất kỳ loại nào theo Bộ luật Hình sự, miễn là có địa chỉ cư trú rõ ràng và được địa phương bảo lãnh."
+        ],
+        answer: 0,
+        explain: "Khoản 1 Điều 36 BLHS quy định điều kiện áp dụng cải tạo không giam giữ: phạm tội ít nghiêm trọng, phạm tội nghiêm trọng do BLHS quy định mà đang có nơi làm việc ổn định hoặc có nơi cư trú rõ ràng nếu xét thấy không cần thiết phải cách ly người phạm tội khỏi xã hội."
+      },
+      {
+        id: "LHS_074",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Đối với một tội phạm, mức tối thiểu và mức tối đa của hình phạt tù có thời hạn theo Điều 38 Bộ luật Hình sự là bao nhiêu?",
+        options: [
+          "Mức tối thiểu là 01 tháng và mức tối đa là 15 năm tù.",
+          "Mức tối thiểu là 06 tháng và mức tối đa là 25 năm tù.",
+          "Mức tối thiểu là 01 năm và mức tối đa là 30 năm tù.",
+          "Mức tối thiểu là 03 tháng và mức tối đa là 20 năm tù."
+        ],
+        answer: 3,
+        explain: "Khoản 1 Điều 38 BLHS: Tù có thời hạn là buộc người bị kết án phải chấp hành hình phạt tại cơ sở giam giữ trong một thời hạn nhất định. Tù có thời hạn đối với người phạm một tội có mức tối thiểu là 03 tháng và mức tối đa là 20 năm."
+      },
+      {
+        id: "LHS_075",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo Điều 39 Bộ luật Hình sự 2015, hình phạt tù chung thân được quy định chính xác như thế nào?",
+        options: [
+          "Là hình phạt tù có thời hạn cố định 30 năm và người bị kết án không bao giờ được xét giảm án.",
+          "Là hình phạt tù không thời hạn được áp dụng đối với tội phạm đặc biệt nghiêm trọng nhưng chưa đến mức tử hình.",
+          "Là hình phạt tù có thời hạn 20 năm và chỉ áp dụng đối với người phạm tội thuộc trường hợp tái phạm nguy hiểm.",
+          "Là hình phạt tù không thời hạn được áp dụng đối với mọi loại tội phạm nghiêm trọng và rất nghiêm trọng."
+        ],
+        answer: 1,
+        explain: "Điều 39 BLHS: Tù chung thân là hình phạt tù không thời hạn được áp dụng đối với người phạm tội đặc biệt nghiêm trọng, nhưng chưa đến mức bị xử phạt tử hình. Không áp dụng tù chung thân đối với người dưới 18 tuổi phạm tội."
+      },
+      {
+        id: "LHS_076",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo Điều 40 Bộ luật Hình sự, phạm vi áp dụng hình phạt tử hình được xác định như thế nào?",
+        options: [
+          "Là hình phạt chính áp dụng mặc nhiên cho tất cả các tội phạm đặc biệt nghiêm trọng trong Bộ luật.",
+          "Là hình phạt bổ sung nghiêm khắc nhất áp dụng đối với người phạm tội thuộc trường hợp tái phạm nguy hiểm.",
+          "Là hình phạt đặc biệt chỉ áp dụng đối với một số tội phạm đặc biệt nghiêm trọng theo quy định của Bộ luật.",
+          "Là hình phạt thay thế cho tù chung thân khi người bị kết án không có khả năng thi hành phần bồi thường."
+        ],
+        answer: 2,
+        explain: "Khoản 1 Điều 40 BLHS: Tử hình là hình phạt đặc biệt chỉ áp dụng đối với người phạm tội đặc biệt nghiêm trọng thuộc một trong nhóm các tội xâm phạm an ninh quốc gia, xâm phạm tính mạng con người, các tội phạm về ma túy, tham nhũng và một số tội phạm đặc biệt nghiêm trọng khác do Bộ luật này quy định."
+      },
+      {
+        id: "LHS_077",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Người dưới 18 tuổi thực hiện hành vi phạm tội đặc biệt nghiêm trọng có thể bị Tòa án tuyên phạt tù chung thân hay không?",
+        options: [
+          "Không được áp dụng, vì Bộ luật Hình sự cấm áp dụng tù chung thân đối với người dưới 18 tuổi phạm tội.",
+          "Có thể áp dụng nếu hành vi phạm tội thuộc nhóm tội phạm đặc biệt nghiêm trọng xâm phạm tính mạng.",
+          "Có thể áp dụng nếu người phạm tội đã đủ 16 tuổi và thực hiện hành vi với lỗi cố ý trực tiếp.",
+          "Có thể áp dụng nếu người phạm tội giữ vai trò chủ mưu, cầm đầu trong vụ án có đồng phạm."
+        ],
+        answer: 0,
+        explain: "Điều 39 và Điều 101 BLHS 2015 quy định rõ: Không áp dụng hình phạt tù chung thân đối với người dưới 18 tuổi phạm tội."
+      },
+      {
+        id: "LHS_078",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Theo khoản 2 Điều 40 Bộ luật Hình sự, nhóm đối tượng nào sau đây KHÔNG bị áp dụng hình phạt tử hình?",
+        options: [
+          "Người phạm tội lần đầu, có nhân thân tốt và đã tự nguyện khắc phục toàn bộ hậu quả thiệt hại.",
+          "Người phạm tội có nơi cư trú rõ ràng, có nhiều cống hiến trong lao động sản xuất và nghiên cứu.",
+          "Người phạm tội thành khẩn khai báo, ăn năn hối cải và tích cực hợp tác với cơ quan điều tra.",
+          "Người dưới 18 tuổi khi phạm tội, phụ nữ có thai hoặc nuôi con dưới 36 tháng tuổi, người đủ 75 tuổi trở lên."
+        ],
+        answer: 3,
+        explain: "Khoản 2 Điều 40 BLHS: Không áp dụng hình phạt tử hình đối với người dưới 18 tuổi khi phạm tội, phụ nữ có thai, phụ nữ đang nuôi con dưới 36 tháng tuổi hoặc người đủ 75 tuổi trở lên khi phạm tội hoặc khi xét xử."
+      },
+      {
+        id: "LHS_079",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo Điều 50 Bộ luật Hình sự, khi quyết định hình phạt cụ thể cho bị cáo, Tòa án phải căn cứ vào những yếu tố nào?",
+        options: [
+          "Chỉ căn cứ vào hậu quả thiệt hại thực tế xảy ra và mức hình phạt mà người bị hại đề nghị.",
+          "Quy định của Bộ luật Hình sự, tính chất và mức độ nguy hiểm, nhân thân, tình tiết giảm nhẹ và tăng nặng.",
+          "Chỉ căn cứ vào nhân thân của người phạm tội và thái độ khai báo thành khẩn tại phiên tòa.",
+          "Chỉ căn cứ vào mức độ thiệt hại vật chất và thỏa thuận bồi thường dân sự giữa hai bên."
+        ],
+        answer: 1,
+        explain: "Khoản 1 Điều 50 BLHS: Khi quyết định hình phạt, Tòa án căn cứ vào quy định của Bộ luật này, cân nhắc tính chất và mức độ nguy hiểm cho xã hội của hành vi phạm tội, nhân thân người phạm tội, các tình tiết giảm nhẹ và tăng nặng trách nhiệm hình sự."
+      },
+      {
+        id: "LHS_080",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Vận dụng",
+        q: "Một người phạm tội ít nghiêm trọng lần đầu do vô ý và có nơi cư trú rõ ràng. Khoản 2 Điều 38 Bộ luật Hình sự đặt ra nguyên tắc gì?",
+        options: [
+          "Không áp dụng hình phạt tù có thời hạn đối với người phạm tội thuộc trường hợp này.",
+          "Bắt buộc áp dụng hình phạt cải tạo không giam giữ trong mọi trường hợp phạm tội vô ý.",
+          "Bắt buộc áp dụng hình phạt cảnh cáo nếu người phạm tội có nhân thân tốt, chưa tiền án.",
+          "Miễn toàn bộ trách nhiệm hình sự nếu người phạm tội đã tự nguyện bồi thường thiệt hại."
+        ],
+        answer: 0,
+        explain: "Khoản 2 Điều 38 BLHS 2015: Không áp dụng phạt tù có thời hạn đối với người lần đầu phạm tội ít nghiêm trọng do vô ý và có nơi cư trú rõ ràng."
+      },
+      {
+        id: "LHS_081",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Theo Điều 35 Bộ luật Hình sự, hình phạt tiền đối với người phạm tội có vị trí như thế nào trong hệ thống hình phạt?",
+        options: [
+          "Chỉ được áp dụng là hình phạt chính đối với các tội phạm ít nghiêm trọng xâm phạm trật tự quản lý.",
+          "Chỉ được áp dụng là hình phạt bổ sung đối với nhóm tội phạm tham nhũng và chức vụ.",
+          "Được áp dụng là hình phạt chính hoặc hình phạt bổ sung tùy theo quy định của từng điều luật.",
+          "Chỉ được áp dụng thay thế cho hình phạt tù khi người phạm tội không có tài sản để bồi thường."
+        ],
+        answer: 2,
+        explain: "Điều 32 và Điều 35 BLHS: Phạt tiền được áp dụng là hình phạt chính trong trường hợp luật định; đồng thời có thể áp dụng là hình phạt bổ sung khi không áp dụng là hình phạt chính."
+      },
+      {
+        id: "LHS_082",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Theo Điều 32 và Điều 37 Bộ luật Hình sự, hình phạt trục xuất đối với người nước ngoài phạm tội có đặc điểm gì?",
+        options: [
+          "Chỉ là hình phạt chính duy nhất và không bao giờ được áp dụng dưới dạng hình phạt bổ sung.",
+          "Chỉ là hình phạt bổ sung kèm theo hình phạt tù đối với người nước ngoài phạm tội nghiêm trọng.",
+          "Là biện pháp cưỡng chế hành chính xuất nhập cảnh, không nằm trong hệ thống hình phạt hình sự.",
+          "Có thể được Tòa án áp dụng là hình phạt chính hoặc hình phạt bổ sung tùy từng trường hợp."
+        ],
+        answer: 3,
+        explain: "Điều 32 và Điều 37 BLHS: Trục xuất là buộc người nước ngoài bị kết án phải rời khỏi lãnh thổ nước Cộng hòa xã hội chủ nghĩa Việt Nam, được Tòa án áp dụng là hình phạt chính hoặc hình phạt bổ sung trong từng trường hợp cụ thể."
+      },
+      {
+        id: "LHS_083",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Vận dụng",
+        q: "Trong một vụ án, bị cáo vừa có tình tiết giảm nhẹ theo Điều 51 vừa có tình tiết tăng nặng theo Điều 52. Tòa án xử lý như thế nào?",
+        options: [
+          "Chỉ xem xét các tình tiết tăng nặng vì hành vi phạm tội đã được chứng minh tại phiên tòa.",
+          "Cân nhắc, đánh giá tổng thể cả tình tiết giảm nhẹ và tăng nặng theo quy định để quyết định hình phạt.",
+          "Chỉ xem xét các tình tiết giảm nhẹ nếu bị cáo thành khẩn khai báo và tự nguyện khắc phục hậu quả.",
+          "Tự động triệt tiêu toàn bộ các tình tiết vì chúng có giá trị pháp lý đối lập lẫn nhau."
+        ],
+        answer: 1,
+        explain: "Tòa án phải xem xét, cân nhắc toàn diện cả tình tiết tăng nặng và giảm nhẹ trách nhiệm hình sự (Điều 50, 51, 52, 54 BLHS) chứ không triệt tiêu cơ học."
+      },
+      {
+        id: "LHS_084",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Thông hiểu",
+        q: "Khi xét xử cùng một lần một người phạm nhiều tội, Tòa án áp dụng nguyên tắc quyết định hình phạt chung nào theo Điều 55?",
+        options: [
+          "Chỉ quyết định hình phạt đối với tội danh có tính chất và mức độ nguy hiểm cao nhất.",
+          "Chỉ áp dụng một hình phạt chính duy nhất cho toàn bộ các hành vi phạm tội đã thực hiện.",
+          "Quyết định hình phạt đối với từng tội rồi tổng hợp hình phạt chung theo quy định pháp luật.",
+          "Cộng dồn toàn bộ mức hình phạt tối đa của từng khung hình phạt thành một mức án chung."
+        ],
+        answer: 2,
+        explain: "Điều 55 BLHS: Khi xét xử cùng một lần một người phạm nhiều tội, Tòa án quyết định hình phạt đối với từng tội và tổng hợp hình phạt theo quy định (tổng hợp tù có thời hạn không quá 30 năm đối với người thành niên)."
+      },
+      {
+        id: "LHS_085",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Vận dụng",
+        q: "Trong trường hợp tổng hợp hình phạt tù có thời hạn của nhiều tội đối với người từ đủ 18 tuổi trở lên (Điều 55), mức án chung tối đa là bao nhiêu?",
+        options: [
+          "Không được vượt quá 20 năm tù giam trong mọi trường hợp phạm nhiều tội.",
+          "Không được vượt quá 25 năm tù giam kể cả khi có tội phạm đặc biệt nghiêm trọng.",
+          "Không được vượt quá 30 năm tù giam nếu các hình phạt đều là tù có thời hạn.",
+          "Không bị giới hạn mức tối đa mà cộng dồn toàn bộ thời hạn tù của các bản án."
+        ],
+        answer: 2,
+        explain: "Điểm a khoản 1 Điều 55 BLHS: Nếu các hình phạt đã tuyên cùng là cải tạo không giam giữ hoặc cùng là tù có thời hạn, thì các hình phạt đó được cộng lại thành hình phạt chung; hình phạt chung không được vượt quá 03 năm đối với hình phạt cải tạo không giam giữ, 30 năm đối với hình phạt tù có thời hạn."
+      },
+      {
+        id: "LHS_086",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Vận dụng",
+        q: "Theo Điều 65 Bộ luật Hình sự, điều kiện về mức phạt tù để Tòa án có thể xem xét cho người bị kết án được hưởng án treo là gì?",
+        options: [
+          "Người bị xử phạt tù không quá 03 năm, có nhân thân tốt và nhiều tình tiết giảm nhẹ.",
+          "Người bị xử phạt tù không quá 05 năm, phạm tội lần đầu và đã bồi thường toàn bộ thiệt hại.",
+          "Người bị xử phạt tù không quá 07 năm đối với tội phạm do lỗi vô ý và có nơi cư trú rõ ràng.",
+          "Người bị xử phạt tù ở bất kỳ mức nào nếu đang nuôi con nhỏ dưới 36 tháng tuổi."
+        ],
+        answer: 0,
+        explain: "Khoản 1 Điều 65 BLHS: Khi xử phạt tù không quá 03 năm, căn cứ vào nhân thân của người phạm tội và các tình tiết giảm nhẹ, nếu xét thấy không cần phải bắt chấp hành hình phạt tù, thì Tòa án cho hưởng án treo và ấn định thời gian thử thách từ 01 năm đến 05 năm."
+      },
+      {
+        id: "LHS_087",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Vận dụng",
+        q: "Theo Điều 77 Bộ luật Hình sự 2015, hệ thống hình phạt chính áp dụng đối với pháp nhân thương mại phạm tội bao gồm những hình phạt nào?",
+        options: [
+          "Phạt tiền, đình chỉ hoạt động có thời hạn và đình chỉ hoạt động vĩnh viễn.",
+          "Phạt cảnh cáo, phạt tiền, tịch thu toàn bộ tài sản và giải thể bắt buộc.",
+          "Phạt tiền, cấm kinh doanh có thời hạn và buộc bồi thường thiệt hại dân sự.",
+          "Đình chỉ hoạt động có thời hạn, quản chế hành chính và thu hồi giấy phép."
+        ],
+        answer: 0,
+        explain: "Khoản 1 Điều 77 BLHS 2015 quy định 3 hình phạt chính đối với pháp nhân thương mại phạm tội: (1) Phạt tiền; (2) Đình chỉ hoạt động có thời hạn; (3) Đình chỉ hoạt động vĩnh viễn."
+      },
+      {
+        id: "LHS_088",
+        topic: "Hình phạt trong Luật Hình sự",
+        difficulty: "Vận dụng",
+        q: "Trường hợp nào người bị kết án tử hình nhưng không bị thi hành án tử hình và được chuyển thành hình phạt tù chung thân (khoản 3 Điều 40)?",
+        options: [
+          "Người bị kết án là phụ nữ có thai hoặc đang nuôi con dưới 36 tháng tuổi, hoặc người đủ 75 tuổi trở lên.",
+          "Người bị kết án đã tự nguyện nộp lại ít nhất một nửa số tiền, tài sản đã chiếm đoạt trong vụ án.",
+          "Người bị kết án có đơn xin ân giảm gửi lên Tòa án nhân dân tối cao và được Chánh án chấp thuận.",
+          "Người bị kết án mắc bệnh hiểm nghèo trong thời gian tạm giam chờ thi hành bản án có hiệu lực."
+        ],
+        answer: 0,
+        explain: "Khoản 3 Điều 40 BLHS: Không thi hành án tử hình đối với người bị kết án nếu thuộc một trong các trường hợp: phụ nữ có thai hoặc phụ nữ đang nuôi con dưới 36 tháng tuổi; người đủ 75 tuổi trở lên; người bị kết án tử hình về tội tham ô tài sản, tội nhận hối lộ mà sau khi bị kết án đã chủ động nộp lại ít nhất 3/4 tài sản tham ô, nhận hối lộ và hợp tác tích cực... Trong các trường hợp này hình phạt tử hình được chuyển thành tù chung thân."
+      },
+
+      // ================= CHỦ ĐỀ 5: ĐỘ TUỔI CHỊU TRÁCH NHIỆM HÌNH SỰ (22 câu) =================
+      {
+        id: "LHS_089",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo khoản 1 Điều 12 Bộ luật Hình sự hiện hành, phạm vi chịu trách nhiệm hình sự của người từ đủ 16 tuổi trở lên là gì?",
+        options: [
+          "Chỉ phải chịu trách nhiệm hình sự về các tội phạm nghiêm trọng trở lên theo quy định.",
+          "Chỉ phải chịu trách nhiệm hình sự về các tội phạm được thực hiện với hình thức lỗi cố ý.",
+          "Phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật có quy định khác.",
+          "Chỉ phải chịu trách nhiệm hình sự về các tội phạm đặc biệt nghiêm trọng xâm phạm an ninh."
+        ],
+        answer: 2,
+        explain: "Khoản 1 Điều 12 BLHS 2015: Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật này có quy định khác."
+      },
+      {
+        id: "LHS_090",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Nhận biết",
+        q: "Theo khoản 2 Điều 12 Bộ luật Hình sự (sửa đổi 2017), người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự trong phạm vi nào?",
+        options: [
+          "Mọi tội phạm được thực hiện dưới hình thức lỗi cố ý trực tiếp hoặc cố ý gián tiếp.",
+          "Tất cả các tội phạm nghiêm trọng, rất nghiêm trọng và đặc biệt nghiêm trọng trong Bộ luật.",
+          "Các tội phạm ít nghiêm trọng và nghiêm trọng thuộc nhóm tội xâm phạm sở hữu tài sản.",
+          "Tội phạm rất nghiêm trọng và tội phạm đặc biệt nghiêm trọng thuộc danh mục luật định."
+        ],
+        answer: 3,
+        explain: "Khoản 2 Điều 12 BLHS 2015 (sửa đổi 2017): Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng quy định tại một trong các điều luật được liệt kê cụ thể."
+      },
+      {
+        id: "LHS_091",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "A (15 tuổi) thực hiện hành vi thuộc một tội phạm rất nghiêm trọng nhưng điều luật đó KHÔNG nằm trong danh mục tại khoản 2 Điều 12. Kết luận nào đúng?",
+        options: [
+          "A vẫn phải chịu trách nhiệm hình sự vì A đã đủ 14 tuổi và tội phạm thuộc loại rất nghiêm trọng.",
+          "A không phải chịu trách nhiệm hình sự về tội đó do điều luật không thuộc danh mục khoản 2 Điều 12.",
+          "A phải chịu trách nhiệm hình sự nếu hành vi được thực hiện với lỗi cố ý trực tiếp.",
+          "A phải chịu trách nhiệm hình sự nếu người bị hại có đơn yêu cầu khởi tố vụ án hình sự."
+        ],
+        answer: 1,
+        explain: "Người từ đủ 14 đến dưới 16 tuổi phải thỏa mãn ĐỒNG THỜI 2 điều kiện: (1) Tội phạm rất nghiêm trọng hoặc đặc biệt nghiêm trọng VÀ (2) Điều luật quy định tội đó phải nằm trong danh mục 28 điều luật tại khoản 2 Điều 12 BLHS."
+      },
+      {
+        id: "LHS_092",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "B (17 tuổi) thực hiện hành vi thuộc tội phạm ít nghiêm trọng. Xét riêng về tiêu chí độ tuổi, B có thuộc diện chịu trách nhiệm hình sự không?",
+        options: [
+          "Có thuộc diện chịu trách nhiệm hình sự vì B đã đủ 16 tuổi theo khoản 1 Điều 12.",
+          "Không thuộc diện chịu trách nhiệm hình sự vì B là người chưa thành niên dưới 18 tuổi.",
+          "Không thuộc diện chịu trách nhiệm hình sự vì chỉ người đủ 18 tuổi mới chịu TNHS về tội ít nghiêm trọng.",
+          "Chỉ thuộc diện chịu trách nhiệm hình sự nếu hành vi của B gây thiệt hại vật chất trên 50 triệu đồng."
+        ],
+        answer: 0,
+        explain: "B 17 tuổi (đã từ đủ 16 tuổi trở lên) nên theo khoản 1 Điều 12 BLHS, B phải chịu trách nhiệm hình sự về mọi tội phạm (kể cả tội phạm ít nghiêm trọng), trừ trường hợp luật có quy định khác."
+      },
+      {
+        id: "LHS_093",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "C (13 tuổi 11 tháng) thực hiện hành vi có dấu hiệu của tội giết người đặc biệt nghiêm trọng. Nhận định pháp lý nào sau đây chính xác?",
+        options: [
+          "C phải chịu trách nhiệm hình sự vì hành vi xâm phạm tính mạng gây hậu quả đặc biệt nghiêm trọng.",
+          "C phải chịu trách nhiệm hình sự nếu kết quả giám định cho thấy C có nhận thức vượt tuổi.",
+          "C phải chịu trách nhiệm hình sự nếu thực hiện hành vi cùng với người đã đủ 18 tuổi trở lên.",
+          "C không phải chịu trách nhiệm hình sự vì chưa đạt độ tuổi tối thiểu 14 tuổi theo Điều 12."
+        ],
+        answer: 3,
+        explain: "14 tuổi là độ tuổi tối thiểu chịu trách nhiệm hình sự theo pháp luật hình sự Việt Nam. Người dưới 14 tuổi tuyệt đối không phải chịu trách nhiệm hình sự."
+      },
+      {
+        id: "LHS_094",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "D sinh ngày 10/05/2011. Đúng ngày sinh nhật lần thứ 14 (ngày 10/05/2025), D thực hiện hành vi thuộc danh mục khoản 2 Điều 12. D đã đủ tuổi chưa?",
+        options: [
+          "Chưa đủ tuổi chịu trách nhiệm hình sự vì phải sang ngày 11/05/2025 mới tính tròn 14 tuổi.",
+          "Đã đủ 14 tuổi để xem xét trách nhiệm hình sự đối với các tội phạm thuộc danh mục luật định.",
+          "Chỉ bị xem xét trách nhiệm hình sự nếu hành vi gây hậu quả đặc biệt nghiêm trọng chết nhiều người.",
+          "Chỉ bị xem xét trách nhiệm hình sự nếu trước đó D đã từng bị đưa vào trường giáo dưỡng."
+        ],
+        answer: 1,
+        explain: "Theo cách tính tuổi trong tố tụng hình sự, một người tròn/đủ tuổi kể từ ngày sinh nhật tương ứng của năm đó (từ 00 giờ ngày 10/05/2025 D đã đủ 14 tuổi)."
+      },
+      {
+        id: "LHS_095",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "E (15 tuổi) thực hiện hành vi thuộc tội phạm đặc biệt nghiêm trọng nhưng điều luật không có trong danh mục khoản 2 Điều 12. Kết luận nào đúng?",
+        options: [
+          "E đương nhiên phải chịu trách nhiệm hình sự vì tính chất tội phạm là đặc biệt nghiêm trọng.",
+          "E phải chịu trách nhiệm hình sự nếu hành vi được thực hiện với lỗi cố ý trực tiếp.",
+          "E không phải chịu trách nhiệm hình sự vì không thỏa mãn điều kiện danh mục điều luật.",
+          "E phải chịu trách nhiệm hình sự nếu mức cao nhất của khung hình phạt là tù chung thân."
+        ],
+        answer: 2,
+        explain: "Ngay cả khi tội phạm là đặc biệt nghiêm trọng, người từ đủ 14 đến dưới 16 tuổi cũng chỉ chịu TNHS nếu điều luật đó nằm trong danh mục liệt kê tại khoản 2 Điều 12 BLHS."
+      },
+      {
+        id: "LHS_096",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "F (15 tuổi) thực hiện hành vi phạm tội giết người theo Điều 123 Bộ luật Hình sự và đáp ứng đủ dấu hiệu cấu thành. Nhận định nào đúng?",
+        options: [
+          "F có thể phải chịu trách nhiệm hình sự vì Điều 123 nằm trong danh mục tại khoản 2 Điều 12.",
+          "F không phải chịu trách nhiệm hình sự vì F chưa đủ 16 tuổi tại thời điểm thực hiện hành vi.",
+          "F không phải chịu trách nhiệm hình sự vì người chưa thành niên dưới 18 tuổi được miễn tội.",
+          "F chỉ phải chịu trách nhiệm hình sự nếu hành vi giết người làm chết từ 02 người trở lên."
+        ],
+        answer: 0,
+        explain: "Điều 123 (Tội giết người) thuộc danh mục tại khoản 2 Điều 12 BLHS và có khung hình phạt thuộc loại rất nghiêm trọng/đặc biệt nghiêm trọng nên người 15 tuổi phải chịu TNHS."
+      },
+      {
+        id: "LHS_097",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "G (15 tuổi) thực hiện hành vi trộm cắp tài sản theo Điều 173 Bộ luật Hình sự. Khi nào G phải chịu trách nhiệm hình sự về hành vi này?",
+        options: [
+          "G không bao giờ phải chịu trách nhiệm hình sự về tội trộm cắp vì chưa đủ 16 tuổi.",
+          "G phải chịu trách nhiệm hình sự trong mọi trường hợp trộm cắp tài sản từ 2 triệu đồng trở lên.",
+          "G chỉ phải chịu trách nhiệm hình sự nếu thực hiện hành vi trộm cắp có tính chất chuyên nghiệp.",
+          "G phải chịu trách nhiệm hình sự nếu hành vi thuộc trường hợp rất nghiêm trọng hoặc đặc biệt nghiêm trọng tại Điều 173."
+        ],
+        answer: 3,
+        explain: "Điều 173 (Tội trộm cắp tài sản) có tên trong danh mục khoản 2 Điều 12 BLHS, nên người từ đủ 14 đến dưới 16 tuổi phải chịu TNHS nếu phạm tội thuộc khoản 3 hoặc khoản 4 Điều 173 (tội rất nghiêm trọng hoặc đặc biệt nghiêm trọng)."
+      },
+      {
+        id: "LHS_098",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "H (16 tuổi) thực hiện hành vi trộm cắp tài sản trị giá 5 triệu đồng (khoản 1 Điều 173 - tội ít nghiêm trọng). Nhận định nào đúng?",
+        options: [
+          "H không phải chịu trách nhiệm hình sự vì chưa đủ 18 tuổi và đây là tội ít nghiêm trọng.",
+          "H có thể phải chịu trách nhiệm hình sự vì đã đủ 16 tuổi nên chịu trách nhiệm về mọi tội phạm.",
+          "H chỉ phải chịu trách nhiệm hình sự nếu hành vi trộm cắp gây hậu quả nghiêm trọng cho xã hội.",
+          "H được miễn trách nhiệm hình sự đương nhiên vì lần đầu phạm tội ít nghiêm trọng dưới 18 tuổi."
+        ],
+        answer: 1,
+        explain: "H đã đủ 16 tuổi nên áp dụng khoản 1 Điều 12 BLHS: chịu trách nhiệm hình sự về mọi tội phạm, bao gồm cả tội phạm ít nghiêm trọng tại khoản 1 Điều 173."
+      },
+      {
+        id: "LHS_099",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "K thực hiện hành vi phạm tội khi mới 15 tuổi nhưng 3 năm sau hành vi mới bị phát hiện và đưa ra xét xử khi K đã 18 tuổi. Xác định tuổi thế nào?",
+        options: [
+          "Căn cứ vào độ tuổi của K tại thời điểm mở phiên tòa xét xử sơ thẩm để áp dụng luật.",
+          "Căn cứ vào độ tuổi của K tại thời điểm cơ quan điều tra ra quyết định khởi tố bị can.",
+          "Căn cứ vào độ tuổi của K tại thời điểm thực hiện hành vi phạm tội và quy định cho người dưới 18 tuổi.",
+          "Căn cứ vào độ tuổi của K tại thời điểm bản án hình sự của Tòa án có hiệu lực pháp luật."
+        ],
+        answer: 2,
+        explain: "Độ tuổi chịu trách nhiệm hình sự và việc áp dụng các quy định đối với người dưới 18 tuổi phạm tội luôn căn cứ vào độ tuổi của người đó TẠI THỜI ĐIỂM THỰC HIỆN HÀNH VI PHẠM TỘI."
+      },
+      {
+        id: "LHS_100",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Thông hiểu",
+        q: "Người từ đủ 14 tuổi đến dưới 16 tuổi có phải chịu trách nhiệm hình sự đối với tất cả các tội phạm rất nghiêm trọng trong Bộ luật Hình sự không?",
+        options: [
+          "Không, vì chỉ chịu trách nhiệm đối với các tội rất nghiêm trọng thuộc danh mục luật định.",
+          "Có, vì mọi tội phạm có mức cao nhất của khung trên 07 năm tù đều thuộc phạm vi xử lý.",
+          "Có, miễn là người phạm tội nhận thức được tính chất nguy hiểm cho xã hội của hành vi.",
+          "Không, vì nhóm người từ đủ 14 đến dưới 16 tuổi chỉ chịu trách nhiệm về tội đặc biệt nghiêm trọng."
+        ],
+        answer: 0,
+        explain: "Khoản 2 Điều 12 BLHS giới hạn phạm vi chịu TNHS của người từ đủ 14 đến dưới 16 tuổi trong danh mục 28 điều luật cụ thể, không phải mọi tội rất nghiêm trọng."
+      },
+      {
+        id: "LHS_101",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "M (17 tuổi) thực hiện hành vi thuộc tội phạm đặc biệt nghiêm trọng không nằm trong danh mục khoản 2 Điều 12. Nhận định nào đúng?",
+        options: [
+          "M không phải chịu trách nhiệm hình sự vì M là người chưa thành niên dưới 18 tuổi.",
+          "M không phải chịu trách nhiệm vì tội danh đó không thuộc danh mục của khoản 2 Điều 12.",
+          "M chỉ phải chịu trách nhiệm hình sự nếu hành vi xâm phạm trực tiếp đến tính mạng con người.",
+          "M vẫn phải chịu trách nhiệm hình sự vì M đã đủ 16 tuổi nên không bị giới hạn danh mục."
+        ],
+        answer: 3,
+        explain: "Danh mục tại khoản 2 Điều 12 chỉ giới hạn đối với người từ đủ 14 đến dưới 16 tuổi; người từ đủ 16 tuổi trở lên (như M 17 tuổi) phải chịu TNHS về mọi tội phạm."
+      },
+      {
+        id: "LHS_102",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Thông hiểu",
+        q: "Nhận định nào phản ánh đúng mối quan hệ pháp lý giữa 'độ tuổi' và 'năng lực trách nhiệm hình sự' trong xác định chủ thể tội phạm?",
+        options: [
+          "Chỉ cần cá nhân đạt độ tuổi luật định thì mọi hành vi nguy hiểm đều đương nhiên cấu thành tội phạm.",
+          "Độ tuổi và năng lực trách nhiệm hình sự là hai điều kiện độc lập nhưng phải cùng thỏa mãn.",
+          "Chỉ cần chứng minh cá nhân có năng lực nhận thức bình thường thì không cần xem xét độ tuổi.",
+          "Chỉ cần hành vi gây thiệt hại đặc biệt lớn thì không cần xem xét điều kiện về độ tuổi."
+        ],
+        answer: 1,
+        explain: "Độ tuổi (Điều 12) và năng lực TNHS (Điều 21) là hai điều kiện cần và đủ về mặt chủ thể; thiếu một trong hai thì không thể truy cứu TNHS."
+      },
+      {
+        id: "LHS_103",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "Khi đánh giá trách nhiệm hình sự của người 15 tuổi thực hiện hành vi có dấu hiệu tội phạm, trình tự kiểm tra pháp lý đầy đủ nhất là gì?",
+        options: [
+          "Chỉ cần kiểm tra chính xác ngày tháng năm sinh và mức độ thiệt hại vật chất thực tế xảy ra.",
+          "Chỉ cần xác định loại tội phạm theo Điều 9 và thái độ khai báo thành khẩn của người vi phạm.",
+          "Kiểm tra đồng thời độ tuổi, danh mục khoản 2 Điều 12, loại tội phạm và đầy đủ cấu thành tội phạm.",
+          "Chỉ cần xác định độ tuổi dưới 16 và đơn đề nghị xử lý hình sự của đại diện gia đình bị hại."
+        ],
+        answer: 2,
+        explain: "Cần đối chiếu tuần tự: (1) Đủ 14 đến dưới 16 tuổi, (2) Điều luật thuộc danh mục khoản 2 Điều 12, (3) Hành vi thuộc loại tội phạm rất nghiêm trọng hoặc đặc biệt nghiêm trọng, (4) Thỏa mãn các dấu hiệu cấu thành tội phạm."
+      },
+      {
+        id: "LHS_104",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "Theo Điều 101 Bộ luật Hình sự, mức hình phạt tù có thời hạn cao nhất có thể áp dụng đối với người từ đủ 16 đến dưới 18 tuổi phạm tội là bao nhiêu?",
+        options: [
+          "Không quá 12 năm tù nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình.",
+          "Không quá 15 năm tù nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình.",
+          "Không quá 18 năm tù nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình.",
+          "Không quá 20 năm tù nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình."
+        ],
+        answer: 2,
+        explain: "Khoản 1 Điều 101 BLHS: Đối với người từ đủ 16 tuổi đến dưới 18 tuổi khi phạm tội, nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình, thì mức hình phạt cao nhất được áp dụng không quá 18 năm tù."
+      },
+      {
+        id: "LHS_105",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "Theo khoản 2 Điều 101 Bộ luật Hình sự, mức hình phạt tù cao nhất áp dụng đối với người từ đủ 14 đến dưới 16 tuổi phạm tội là bao nhiêu?",
+        options: [
+          "Không quá 09 năm tù nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình.",
+          "Không quá 12 năm tù nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình.",
+          "Không quá 15 năm tù nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình.",
+          "Không quá 18 năm tù nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình."
+        ],
+        answer: 1,
+        explain: "Khoản 2 Điều 101 BLHS: Đối với người từ đủ 14 tuổi đến dưới 16 tuổi khi phạm tội, nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình, thì mức hình phạt cao nhất được áp dụng không quá 12 năm tù."
+      },
+      {
+        id: "LHS_106",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "Theo Điều 98 Bộ luật Hình sự, hình phạt nào sau đây KHÔNG được áp dụng đối với người dưới 18 tuổi phạm tội?",
+        options: [
+          "Hình phạt cảnh cáo, phạt tiền và hình phạt cải tạo không giam giữ.",
+          "Hình phạt tù có thời hạn đối với các tội phạm rất nghiêm trọng.",
+          "Hình phạt bổ sung (như phạt tiền, cấm hành nghề) và tù chung thân, tử hình.",
+          "Hình phạt cải tạo không giam giữ đối với người từ đủ 16 đến dưới 18 tuổi."
+        ],
+        answer: 2,
+        explain: "Điều 98 BLHS: Không xử phạt tù chung thân hoặc tử hình đối với người dưới 18 tuổi phạm tội; đồng thời không áp dụng hình phạt bổ sung đối với người dưới 18 tuổi phạm tội."
+      },
+      {
+        id: "LHS_107",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "P (17 tuổi) thực hiện hành vi cướp tài sản trị giá 2 triệu đồng (khoản 1 Điều 168 - khung hình phạt từ 03 đến 10 năm tù). P có chịu TNHS không?",
+        options: [
+          "Có chịu trách nhiệm hình sự vì P đã đủ 16 tuổi nên chịu trách nhiệm về mọi tội phạm.",
+          "Không chịu trách nhiệm hình sự vì giá trị tài sản bị cướp chỉ có 2 triệu đồng.",
+          "Không chịu trách nhiệm hình sự vì khoản 1 Điều 168 chỉ là tội phạm rất nghiêm trọng.",
+          "Chỉ chịu trách nhiệm hình sự nếu P sử dụng vũ khí quân dụng để đe dọa nạn nhân."
+        ],
+        answer: 0,
+        explain: "P đã đủ 16 tuổi (17 tuổi) nên chịu trách nhiệm hình sự về mọi tội phạm theo khoản 1 Điều 12 BLHS; hơn nữa tội cướp tài sản có cấu thành hình thức, không phụ thuộc giá trị tài sản."
+      },
+      {
+        id: "LHS_108",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "Q (15 tuổi) có hành vi cướp giật tài sản của người đi đường trị giá 5 triệu đồng (khoản 1 Điều 171 - khung từ 01 đến 05 năm tù). Q có chịu TNHS không?",
+        options: [
+          "Có chịu trách nhiệm hình sự vì Điều 171 có tên trong danh mục khoản 2 Điều 12.",
+          "Không chịu trách nhiệm hình sự vì khoản 1 Điều 171 là tội phạm nghiêm trọng (mức cao nhất 5 năm).",
+          "Có chịu trách nhiệm hình sự vì hành vi cướp giật gây nguy hiểm cho người tham gia giao thông.",
+          "Không chịu trách nhiệm hình sự vì tội cướp giật tài sản không có trong danh mục Điều 12."
+        ],
+        answer: 1,
+        explain: "Bẫy pháp lý kinh điển: Điều 171 (Tội cướp giật tài sản) CÓ trong danh mục khoản 2 Điều 12, NHƯNG khoản 1 Điều 171 có mức cao nhất là 05 năm tù (tội phạm nghiêm trọng), trong khi người 15 tuổi chỉ chịu TNHS về tội RẤT nghiêm trọng hoặc ĐẶC BIỆT nghiêm trọng! Do đó Q không phải chịu TNHS."
+      },
+      {
+        id: "LHS_109",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "R (15 tuổi) cố ý gây thương tích cho bạn học làm tỷ lệ tổn thương cơ thể 15% không có tình tiết định khung (khoản 1 Điều 134 - khung đến 03 năm tù). R có chịu TNHS không?",
+        options: [
+          "Có chịu trách nhiệm hình sự vì Điều 134 nằm trong danh mục tại khoản 2 Điều 12 BLHS.",
+          "Không chịu trách nhiệm hình sự vì khoản 1 Điều 134 thuộc loại tội phạm ít nghiêm trọng.",
+          "Có chịu trách nhiệm hình sự nếu gia đình nạn nhân không đồng ý hòa giải dân sự.",
+          "Không chịu trách nhiệm hình sự vì tỷ lệ thương tích dưới ngưỡng 31% theo quy định."
+        ],
+        answer: 1,
+        explain: "Khoản 1 Điều 134 có mức cao nhất là 03 năm tù (tội phạm ít nghiêm trọng). Người 15 tuổi chỉ chịu TNHS về Điều 134 khi phạm tội thuộc trường hợp rất nghiêm trọng hoặc đặc biệt nghiêm trọng (khoản 3, 4, 5 Điều 134)."
+      },
+      {
+        id: "LHS_110",
+        topic: "Độ tuổi chịu trách nhiệm hình sự",
+        difficulty: "Vận dụng",
+        q: "Trong trường hợp không xác định được chính xác ngày sinh của người phạm tội dưới 18 tuổi mà chỉ xác định được tháng sinh (ví dụ tháng 8/2010), ngày sinh được tính là ngày nào?",
+        options: [
+          "Lấy ngày đầu tiên của tháng đó (ngày 01/08/2010) để tính tuổi chịu trách nhiệm hình sự.",
+          "Lấy ngày giữa của tháng đó (ngày 15/08/2010) theo nguyên tắc trung bình cộng tố tụng.",
+          "Lấy ngày cuối cùng của tháng đó (ngày 31/08/2010) theo nguyên tắc có lợi cho người phạm tội.",
+          "Lấy ngày cuối cùng của năm đó (ngày 31/12/2010) để đảm bảo quyền lợi người chưa thành niên."
+        ],
+        answer: 2,
+        explain: "Theo nguyên tắc suy đoán có lợi cho bị can, bị cáo trong tố tụng hình sự (Điều 13 BLTTHS, Thông tư liên tịch 06/2018), nếu chỉ xác định được tháng mà không xác định được ngày thì lấy ngày cuối cùng của tháng đó làm ngày sinh."
+      },
+
+      // ================= CHỦ ĐỀ 6: TÌNH HUỐNG TỔNG HỢP NÂNG CAO (30 câu) =================
+      {
+        id: "LHS_111",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A lẻn vào phòng lúc B đang ngủ say, dùng dao nhọn đâm mạnh vào vùng ngực B với ý định giết chết B. Nhờ được đưa đi cấp cứu kịp thời nên B thoát chết. Định tội thế nào?",
+        options: [
+          "A không phạm tội giết người mà chỉ phạm tội cố ý gây thương tích vì hậu quả chết người chưa xảy ra.",
+          "A chỉ bị xử phạt vi phạm hành chính vì hành vi dùng dao gây rối trật tự chưa dẫn đến chết người.",
+          "A phạm tội giết người ở giai đoạn phạm tội chưa đạt vì hậu quả không xảy ra do nguyên nhân khách quan.",
+          "A chỉ phải bồi thường thiệt hại về sức khỏe theo Bộ luật Dân sự vì B vẫn còn sống bình thường."
+        ],
+        answer: 2,
+        explain: "Tội giết người (Điều 123) có cấu thành vật chất; A đã thực hiện hành vi tước đoạt tính mạng nhưng B không chết là do được cấp cứu kịp thời (nguyên nhân khách quan ngoài ý muốn) => Phạm tội giết người chưa đạt (Điều 15 BLHS)."
+      },
+      {
+        id: "LHS_112",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A điều khiển ô tô phóng tốc độ cao qua khu vực chợ đông người, nhận thức rõ có thể đâm chết người nhưng tặc lưỡi bỏ mặc. Xe tông chết một người. Lỗi của A là gì?",
+        options: [
+          "Lỗi cố ý gián tiếp vì nhận thức được hậu quả có thể xảy ra nhưng có ý thức để mặc.",
+          "Lỗi cố ý trực tiếp vì người lái xe đã chủ động tăng ga phóng nhanh qua khu vực đông người.",
+          "Lỗi vô ý do cẩu thả vì người lái xe đã thiếu quan sát chướng ngại vật phía trước đầu xe.",
+          "Lỗi vô ý do quá tự tin vì người lái xe hoàn toàn không mong muốn tai nạn giao thông xảy ra."
+        ],
+        answer: 0,
+        explain: "A thấy trước hậu quả chết người có thể xảy ra, tuy không mong muốn nhưng vẫn có ý thức để mặc cho hậu quả xảy ra => Lỗi cố ý gián tiếp (khoản 2 Điều 10 BLHS)."
+      },
+      {
+        id: "LHS_113",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A lái xe đúng phần đường nhưng do mải nhìn điện thoại nên không thấy người đi bộ qua đường dù tầm nhìn thông thoáng, dẫn đến tông chết nạn nhân. Lỗi của A là gì?",
+        options: [
+          "Lỗi cố ý trực tiếp vì việc sử dụng điện thoại khi đang lái xe là hành vi bị pháp luật cấm.",
+          "Lỗi cố ý gián tiếp vì người lái xe biết việc mất tập trung có thể gây tai nạn nhưng vẫn làm.",
+          "Lỗi vô ý do quá tự tin vì người lái xe tin rằng kỹ năng xử lý của mình đủ tránh va chạm.",
+          "Lỗi vô ý do cẩu thả vì không thấy trước hậu quả mặc dù phải thấy trước và có thể thấy trước."
+        ],
+        answer: 3,
+        explain: "A không thấy trước người đi bộ do mải nhìn điện thoại, mặc dù với nghĩa vụ của người lái xe trong điều kiện tầm nhìn thông thoáng A phải thấy trước và có thể thấy trước => Lỗi vô ý do cẩu thả (khoản 2 Điều 11 BLHS)."
+      },
+      {
+        id: "LHS_114",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A gài bẫy điện trần quanh vườn để chống trộm, biết rõ người đi ngang có thể bị giật chết nhưng vẫn để mặc. Đêm đó trộm đi vào bị giật chết. Nhận định nào đúng?",
+        options: [
+          "A được miễn trách nhiệm hình sự vì hành vi gài điện nhằm bảo vệ tài sản hợp pháp trong vườn.",
+          "A phạm tội giết người với lỗi cố ý gián tiếp vì có ý thức để mặc hậu quả chết người xảy ra.",
+          "A chỉ phạm tội vô ý làm chết người vì không hề có mâu thuẫn hay ý định giết người trộm.",
+          "A thuộc trường hợp vượt quá giới hạn phòng vệ chính đáng nên chỉ bị xử phạt hành chính."
+        ],
+        answer: 1,
+        explain: "Theo án lệ và thực tiễn xét xử (Án lệ số 45), dùng điện bẫy chuột/chống trộm ở nơi có người qua lại, nhận thức được nguy cơ chết người nhưng vẫn để mặc hậu quả xảy ra cấu thành tội Giết người (Điều 123) với lỗi cố ý gián tiếp."
+      },
+      {
+        id: "LHS_115",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A (15 tuổi) thực hiện hành vi thuộc tội rất nghiêm trọng không có trong danh mục khoản 2 Điều 12. B (17 tuổi) thực hiện tội ít nghiêm trọng. Nhận định nào đúng?",
+        options: [
+          "Cả A và B đều không phải chịu trách nhiệm hình sự vì cả hai đều chưa đủ 18 tuổi.",
+          "A phải chịu trách nhiệm vì tội rất nghiêm trọng, còn B được miễn vì tội ít nghiêm trọng.",
+          "A không phải chịu trách nhiệm theo khoản 2 Điều 12, còn B có thể phải chịu trách nhiệm.",
+          "Cả A và B đều bắt buộc phải chịu trách nhiệm hình sự vì hành vi có đủ dấu hiệu tội phạm."
+        ],
+        answer: 2,
+        explain: "A (15 tuổi) được loại trừ TNHS vì tội danh không nằm trong danh mục khoản 2 Điều 12; B (17 tuổi, đã đủ 16 tuổi) phải chịu TNHS về mọi tội phạm kể cả tội ít nghiêm trọng."
+      },
+      {
+        id: "LHS_116",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A (15 tuổi) đã mua dao nhọn, mài sắc và rình sẵn trước cổng nhà B nhằm giết B thì bị công an phát hiện bắt giữ trước khi B xuất hiện. Nhận định nào đúng?",
+        options: [
+          "A có thể phải chịu trách nhiệm hình sự về hành vi chuẩn bị phạm tội giết người theo luật định.",
+          "A không phải chịu trách nhiệm hình sự vì người từ đủ 14 đến dưới 16 tuổi không chịu TNHS về chuẩn bị phạm tội.",
+          "A chỉ phải chịu trách nhiệm hình sự nếu đã trực tiếp dùng dao đâm gây thương tích cho nạn nhân.",
+          "A chỉ phải chịu trách nhiệm hình sự nếu hành vi giết người đã hoàn thành trên thực tế."
+        ],
+        answer: 0,
+        explain: "Khoản 3 Điều 14 BLHS 2015 (sửa đổi 2017): Người từ đủ 14 tuổi đến dưới 16 tuổi chuẩn bị phạm tội quy định tại Điều 123 (Tội giết người) hoặc Điều 168 (Tội cướp tài sản) thì phải chịu trách nhiệm hình sự."
+      },
+      {
+        id: "LHS_117",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A chuẩn bị kìm cộng lực để tối đi trộm xe máy. Đến nơi, thấy cổng không khóa, không có ai canh giữ nhưng A tự thấy hối hận nên bỏ về không trộm nữa. Kết luận nào đúng?",
+        options: [
+          "A vẫn phải chịu trách nhiệm hình sự về tội trộm cắp tài sản ở giai đoạn chuẩn bị phạm tội.",
+          "A phải chịu trách nhiệm hình sự về tội trộm cắp tài sản ở giai đoạn phạm tội chưa đạt.",
+          "A bị xử phạt vi phạm hành chính vì đã có hành vi chuẩn bị công cụ phương tiện phạm tội.",
+          "A thuộc trường hợp tự ý nửa chừng chấm dứt việc phạm tội nên được miễn TNHS về tội định phạm."
+        ],
+        answer: 3,
+        explain: "Điều 16 BLHS: Tự ý nửa chừng chấm dứt việc phạm tội là tự mình không thực hiện tội phạm đến cùng, tuy không có gì ngăn cản. Người tự ý nửa chừng chấm dứt việc phạm tội được miễn trách nhiệm hình sự về tội định phạm."
+      },
+      {
+        id: "LHS_118",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A dùng dao đâm B một nhát trúng tay gây thương tích 15%. Thấy B chảy máu nhiều, A hoảng sợ vứt dao, tự nguyện băng bó và đưa B đi cấp cứu kịp thời. Nhận định nào đúng?",
+        options: [
+          "A được miễn toàn bộ trách nhiệm hình sự do tự ý nửa chừng chấm dứt việc phạm tội.",
+          "A vẫn phải chịu trách nhiệm hình sự về thương tích 15% nhưng được áp dụng tình tiết giảm nhẹ.",
+          "Hành vi dùng dao đâm ban đầu của A đương nhiên không còn bị coi là hành vi phạm tội.",
+          "A đương nhiên được Tòa án miễn hình phạt vì đã chủ động đưa nạn nhân đi bệnh viện cấp cứu."
+        ],
+        answer: 1,
+        explain: "Bẫy pháp lý: Tự ý nửa chừng chấm dứt việc phạm tội chỉ miễn TNHS về 'tội định phạm' (tội giết người), nhưng nếu hành vi đã thực hiện có đủ yếu tố cấu thành một tội khác (cố ý gây thương tích 15%) thì người đó vẫn phải chịu TNHS về tội này (Điều 16 BLHS) và việc đưa đi cấp cứu là tình tiết giảm nhẹ."
+      },
+      {
+        id: "LHS_119",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A (17 tuổi 11 tháng) thực hiện hành vi giết nhiều người với tính chất côn đồ đặc biệt nghiêm trọng. Tòa án có thể tuyên mức án cao nhất nào cho A?",
+        options: [
+          "Tuyên hình phạt tử hình vì hành vi đặc biệt nghiêm trọng và A sắp tròn 18 tuổi.",
+          "Tuyên hình phạt tù chung thân vì hành vi giết nhiều người không thể cải tạo được.",
+          "Tuyên mức hình phạt tù có thời hạn tối đa không quá 18 năm tù theo Điều 101 BLHS.",
+          "Tuyên mức hình phạt tù có thời hạn tối đa không quá 20 năm tù như người thành niên."
+        ],
+        answer: 2,
+        explain: "Khi phạm tội A chưa đủ 18 tuổi (17 tuổi 11 tháng), nên theo Điều 40 và khoản 1 Điều 101 BLHS: không áp dụng tử hình, không áp dụng tù chung thân, mức hình phạt tù cao nhất không quá 18 năm tù."
+      },
+      {
+        id: "LHS_120",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A trộm cắp chiếc điện thoại cũ trị giá 1.500.000 đồng. Cơ quan điều tra xác minh A chưa có tiền án, tiền sự và không có tình tiết định tội đặc biệt nào. Xử lý ra sao?",
+        options: [
+          "Không truy cứu trách nhiệm hình sự mà chuyển hồ sơ xử phạt vi phạm hành chính theo quy định.",
+          "Khởi tố A về tội trộm cắp tài sản ít nghiêm trọng vì có hành vi lén lút chiếm đoạt.",
+          "Khởi tố A nếu chủ sở hữu chiếc điện thoại làm đơn yêu cầu truy cứu trách nhiệm hình sự.",
+          "Tạm đình chỉ vụ án chờ giám định lại giá trị sử dụng thực tế của chiếc điện thoại đó."
+        ],
+        answer: 0,
+        explain: "Theo khoản 1 Điều 173 BLHS, trộm cắp tài sản trị giá dưới 2.000.000 đồng chỉ cấu thành tội phạm nếu rơi vào các trường hợp luật định (đã bị xử phạt hành chính, đã bị kết án chưa xóa án tích, gây ảnh hưởng xấu đến an ninh trật tự, tài sản là phương tiện kiếm sống chính...). Nếu không có các tình tiết này thì xử phạt hành chính."
+      },
+      {
+        id: "LHS_121",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A tát nhẹ vào má B một cái làm B mất thăng bằng ngã đập đầu xuống nền bê tông tử vong, dù A hoàn toàn không thể thấy trước việc B bị ngã tử vong. Trường hợp này là gì?",
+        options: [
+          "Phạm tội giết người với lỗi cố ý gián tiếp vì hành vi tát đã trực tiếp dẫn đến cái chết của B.",
+          "Phạm tội cố ý gây thương tích dẫn đến chết người theo khoản 4 Điều 134 Bộ luật Hình sự.",
+          "Xem xét trường hợp sự kiện bất ngờ (Điều 20 BLHS) nếu A không thể thấy trước hậu quả chết người.",
+          "Phạm tội vô ý làm chết người do quá tự tin vì A chủ quan cho rằng cái tát không gây nguy hiểm."
+        ],
+        answer: 2,
+        explain: "Theo Điều 20 BLHS: Người thực hiện hành vi gây hậu quả nguy hại cho xã hội trong trường hợp không thể thấy trước hoặc không buộc phải thấy trước hậu quả của hành vi đó, thì không phải chịu trách nhiệm hình sự (Sự kiện bất ngờ)."
+      },
+      {
+        id: "LHS_122",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A thấy trước việc đốt rơm rạ gần kho xăng có thể gây cháy lan nhưng tự tin cho rằng mình đã chuẩn bị sẵn xô nước nên có thể dập tắt kịp. Lửa bùng phát cháy kho xăng. Lỗi gì?",
+        options: [
+          "Lỗi cố ý trực tiếp vì người đốt đã chủ động châm lửa ở khu vực gần kho xăng.",
+          "Lỗi vô ý do quá tự tin vì thấy trước nguy cơ nhưng tin rằng mình có thể ngăn ngừa được.",
+          "Lỗi cố ý gián tiếp vì người đốt có thái độ bỏ mặc kho xăng bị cháy sau khi châm lửa.",
+          "Lỗi vô ý do cẩu thả vì người đốt hoàn toàn không nhận thức được xăng là chất dễ cháy."
+        ],
+        answer: 1,
+        explain: "A thấy trước hậu quả cháy lan có thể xảy ra nhưng tin tưởng vào biện pháp phòng ngừa của mình (xô nước) rằng hậu quả sẽ không xảy ra => Lỗi vô ý do quá tự tin (khoản 1 Điều 11 BLHS)."
+      },
+      {
+        id: "LHS_123",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A lên kế hoạch cướp tiệm vàng, phân công vai trò và cung cấp súng cho B, C trực tiếp vào cướp, còn A không trực tiếp có mặt tại hiện trường. Vai trò của A là gì?",
+        options: [
+          "Người thực hành vì hành vi phạm tội diễn ra theo đúng kịch bản mà A đã vạch sẵn.",
+          "Người giúp sức vì A chỉ cung cấp công cụ phương tiện mà không trực tiếp thực hiện hành vi.",
+          "Người tổ chức vì A giữ vai trò chủ mưu, cầm đầu, chỉ huy việc thực hiện tội phạm.",
+          "Không phải đồng phạm vì A không trực tiếp dùng vũ lực đe dọa chủ tiệm vàng tại hiện trường."
+        ],
+        answer: 2,
+        explain: "Khoản 3 Điều 17 BLHS: Người tổ chức là người chủ mưu, cầm đầu, chỉ huy việc thực hiện tội phạm (không nhất thiết phải trực tiếp thực hiện hành vi khách quan tại hiện trường)."
+      },
+      {
+        id: "LHS_124",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Bà M biết rõ con trai ruột của mình vừa thực hiện hành vi trộm cắp tài sản nghiêm trọng nhưng im lặng không đi trình báo công an. Bà M có phạm tội không tố giác tội phạm không?",
+        options: [
+          "Luôn phạm tội không tố giác tội phạm vì mọi công dân đều có nghĩa vụ tố giác hành vi phạm tội.",
+          "Không phải chịu trách nhiệm hình sự về tội không tố giác tội phạm theo ngoại lệ tại khoản 2 Điều 19.",
+          "Bị truy cứu trách nhiệm hình sự với vai trò là người đồng phạm giúp sức cho con trai trốn tránh.",
+          "Bị truy cứu trách nhiệm hình sự về tội che giấu tội phạm theo quy định tại Điều 18 Bộ luật Hình sự."
+        ],
+        answer: 1,
+        explain: "Khoản 2 Điều 19 BLHS: Người không tố giác là ông, bà, cha, mẹ, con, cháu, anh chị em ruột, vợ hoặc chồng của người phạm tội không phải chịu trách nhiệm hình sự theo quy định tại khoản 1 Điều này, trừ trường hợp không tố giác các tội xâm phạm an ninh quốc gia hoặc tội đặc biệt nghiêm trọng khác quy định tại Điều 389."
+      },
+      {
+        id: "LHS_125",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Bà M biết rõ con trai ruột vừa thực hiện hành vi giết người và chủ động đào hầm trong vườn giấu con trai cùng hung khí để trốn công an. Bà M có chịu TNHS không?",
+        options: [
+          "Không phải chịu trách nhiệm hình sự vì mẹ ruột được miễn trừ trách nhiệm đối với hành vi của con.",
+          "Phải chịu trách nhiệm hình sự về tội che giấu tội phạm (Điều 18) vì có hành vi tích cực che giấu.",
+          "Chỉ bị xử phạt vi phạm hành chính vì hành vi che giấu xuất phát từ tình cảm mẫu tử thiêng liêng.",
+          "Không phải chịu trách nhiệm hình sự vì hành vi che giấu diễn ra sau khi tội giết người đã hoàn thành."
+        ],
+        answer: 1,
+        explain: "Bẫy pháp lý phân biệt Điều 18 và Điều 19: Ngoại lệ miễn trừ đối với cha, mẹ, vợ, chồng... CHỈ áp dụng cho tội KHÔNG TỐ GIÁC tội phạm (im lặng - Điều 19), KHÔNG áp dụng cho hành vi tích cực CHE GIẤU tội phạm (Điều 18, Điều 389 BLHS)!"
+      },
+      {
+        id: "LHS_126",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Khi đang đi trên đường, A bị một tên cướp cầm dao lao vào đâm. A nhặt thanh gỗ bên đường đánh lại một cái trúng tay tên cướp làm rơi dao và gãy tay. Trường hợp này là gì?",
+        options: [
+          "Tình thế cấp thiết nên A được miễn toàn bộ trách nhiệm hình sự và trách nhiệm dân sự.",
+          "Vượt quá giới hạn phòng vệ chính đáng vì A đã dùng thanh gỗ đánh gây thương tích gãy tay.",
+          "Phòng vệ chính đáng theo Điều 22 BLHS nên hành vi chống trả của A không phải là tội phạm.",
+          "Cố ý gây thương tích trong trạng thái tinh thần bị kích động mạnh theo Điều 135 BLHS."
+        ],
+        answer: 2,
+        explain: "Điều 22 BLHS: Phòng vệ chính đáng là hành vi của người vì bảo vệ quyền hoặc lợi ích chính đáng của mình, của người khác... mà chống trả lại một cách cần thiết người đang có hành vi xâm phạm các quyền, lợi ích nói trên. Phòng vệ chính đáng không phải là tội phạm."
+      },
+      {
+        id: "LHS_127",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Để dập tắt đám cháy nhỏ ở góc kho hàng, thay vì dùng bình chữa cháy ngay bên cạnh, A lại phá sập toàn bộ bức tường chịu lực làm sập cả nhà kho bên cạnh. Trường hợp này là gì?",
+        options: [
+          "Phòng vệ chính đáng vì A hành động nhằm mục đích bảo vệ tài sản của cơ quan nhà nước.",
+          "Tình thế cấp thiết nên A không phải chịu trách nhiệm hình sự về thiệt hại nhà kho bị sập.",
+          "Sự kiện bất ngờ vì A không lường trước được hậu quả bức tường chịu lực làm sập nhà kho.",
+          "Vượt quá yêu cầu của tình thế cấp thiết vì thiệt hại gây ra rõ ràng quá mức cần thiết."
+        ],
+        answer: 3,
+        explain: "Khoản 2 Điều 23 BLHS: Trong trường hợp thiệt hại gây ra rõ ràng vượt quá yêu cầu của tình thế cấp thiết, thì người gây thiệt hại phải chịu trách nhiệm hình sự."
+      },
+      {
+        id: "LHS_128",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A (15 tuổi) đi cùng B (19 tuổi) thực hiện vụ cướp tài sản (Điều 168). B trực tiếp cầm dao khống chế nạn nhân, còn A đứng ngoài cảnh giới và nhận 1 triệu đồng chia phần. Nhận định nào đúng?",
+        options: [
+          "A không phải chịu trách nhiệm hình sự vì A chỉ đứng cảnh giới chứ không trực tiếp cầm dao đe dọa.",
+          "A có thể phải chịu trách nhiệm hình sự với vai trò đồng phạm giúp sức vì Điều 168 thuộc khoản 2 Điều 12.",
+          "A chỉ phải chịu trách nhiệm hình sự nếu số tiền A được chia phần từ 2 triệu đồng trở lên.",
+          "A được miễn trách nhiệm hình sự vì B đã đủ 18 tuổi nên B phải chịu trách nhiệm thay cho cả nhóm."
+        ],
+        answer: 1,
+        explain: "Tội cướp tài sản (Điều 168) có khung hình phạt cơ bản từ 03 đến 10 năm tù (tội phạm rất nghiêm trọng) và nằm trong danh mục khoản 2 Điều 12. A (15 tuổi) đứng cảnh giới là đồng phạm với vai trò người giúp sức (Điều 17) nên phải chịu TNHS."
+      },
+      {
+        id: "LHS_129",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A thực hiện hành vi nguy hiểm cho xã hội trong tình trạng bị người khác lén bỏ thuốc kích thích mạnh vào nước uống làm A mất hoàn toàn khả năng nhận thức. Nhận định nào đúng?",
+        options: [
+          "A vẫn phải chịu trách nhiệm hình sự theo Điều 13 BLHS vì người say chất kích thích vẫn chịu TNHS.",
+          "A chỉ được xem xét áp dụng tình tiết giảm nhẹ vì bị hạn chế khả năng nhận thức hành vi.",
+          "Cần xem xét loại trừ trách nhiệm hình sự cho A vì A bị cưỡng bức dùng chất kích thích ngoài ý muốn.",
+          "A vẫn phải chịu trách nhiệm hình sự nếu hành vi gây ra hậu quả thiệt hại đặc biệt nghiêm trọng."
+        ],
+        answer: 2,
+        explain: "Điều 13 BLHS áp dụng khi người phạm tội tự nguyện/chủ động sử dụng rượu, bia hoặc chất kích thích mạnh. Nếu bị lén bỏ thuốc làm mất hoàn toàn khả năng nhận thức ngoài ý muốn, A rơi vào tình trạng không có năng lực nhận thức/điều khiển hành vi (lỗi bị loại trừ)."
+      },
+      {
+        id: "LHS_130",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Bị cáo Y phạm tội thuộc khung hình phạt từ 07 đến 15 năm tù. Nhờ nhiều tình tiết giảm nhẹ, Tòa án áp dụng Điều 54 tuyên phạt Y 04 năm tù. Nhận định nào chính xác?",
+        options: [
+          "Tội phạm của Y được phân loại là tội phạm nghiêm trọng vì mức án thực tế tuyên là 04 năm tù.",
+          "Tội phạm của Y được phân loại là tội phạm ít nghiêm trọng vì được áp dụng Điều 54 giảm án.",
+          "Tội phạm của Y được phân loại là tội phạm đặc biệt nghiêm trọng vì mức khởi điểm đã là 07 năm.",
+          "Tội phạm của Y vẫn là tội phạm rất nghiêm trọng căn cứ vào mức cao nhất của khung là 15 năm tù."
+        ],
+        answer: 3,
+        explain: "Phân loại tội phạm (Điều 9) luôn căn cứ vào mức cao nhất của khung hình phạt áp dụng (15 năm tù => tội phạm rất nghiêm trọng), hoàn toàn độc lập với mức án cụ thể Tòa án tuyên thực tế."
+      },
+      {
+        id: "LHS_131",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A thuê B đánh dằn mặt C (chỉ dặn đánh gãy chân cho bỏ ghét). Khi đến nơi, B rút dao đâm thẳng vào tim làm C tử vong tại chỗ. Trách nhiệm hình sự của A về cái chết của C thế nào?",
+        options: [
+          "A là đồng phạm với B về tội giết người vì A là người đã thuê B đi gây án ban đầu.",
+          "A không phải chịu trách nhiệm về tội giết người của B vì đây là hành vi vượt quá của người thực hành.",
+          "A phải chịu trách nhiệm hình sự về tội giết người với vai trò người xúi giục trong vụ án.",
+          "A được miễn toàn bộ trách nhiệm hình sự vì B đã tự ý thay đổi công cụ và mục đích gây án."
+        ],
+        answer: 1,
+        explain: "Đây là trường hợp 'hành vi vượt quá của người thực hành' trong đồng phạm: A chỉ xúi giục gây thương tích, việc B tự ý tước đoạt tính mạng C nằm ngoài ý thức chủ quan chung của đồng phạm nên A chỉ chịu TNHS về tội cố ý gây thương tích, không chịu TNHS về tội giết người của B."
+      },
+      {
+        id: "LHS_132",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Trong vụ án có đồng phạm, nếu người thực hành tự ý nửa chừng chấm dứt việc phạm tội thì những người đồng phạm khác (người tổ chức, xúi giục, giúp sức) giải quyết ra sao?",
+        options: [
+          "Tất cả những người đồng phạm khác đều đương nhiên được miễn trách nhiệm hình sự theo người thực hành.",
+          "Những người đồng phạm khác vẫn phải chịu trách nhiệm hình sự về tội phạm ở giai đoạn chuẩn bị hoặc chưa đạt.",
+          "Chỉ người tổ chức phải chịu trách nhiệm hình sự, còn người giúp sức và người xúi giục được miễn.",
+          "Toàn bộ vụ án được đình chỉ điều tra vì hậu quả thiệt hại thực tế chưa phát sinh trên thực tế."
+        ],
+        answer: 1,
+        explain: "Tự ý nửa chừng chấm dứt việc phạm tội mang tính chất cá nhân: chỉ người nào tự ý nửa chừng chấm dứt mới được miễn TNHS về tội định phạm; những người đồng phạm khác không tự ý chấm dứt vẫn phải chịu TNHS về giai đoạn tội phạm đã thực hiện."
+      },
+      {
+        id: "LHS_133",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Điểm khác biệt cơ bản về hậu quả pháp lý giữa 'miễn trách nhiệm hình sự' (Điều 29) và 'miễn hình phạt' (Điều 59) đối với người phạm tội là gì?",
+        options: [
+          "Người được miễn trách nhiệm hình sự không bị coi là có tội và không có án tích; người được miễn hình phạt vẫn bị kết tội.",
+          "Người được miễn hình phạt không bị coi là có tội; còn người được miễn trách nhiệm hình sự vẫn phải mang án tích.",
+          "Cả hai trường hợp đều do Cơ quan điều tra quyết định đình chỉ vụ án ngay trong giai đoạn điều tra.",
+          "Người được miễn trách nhiệm hình sự vẫn phải chấp hành hình phạt bổ sung, còn người được miễn hình phạt thì không."
+        ],
+        answer: 0,
+        explain: "Miễn TNHS (Điều 29) là không buộc người phạm tội phải chịu hậu quả pháp lý hình sự về tội đã phạm (không bị kết tội, không có án tích); còn Miễn hình phạt (Điều 59) do Tòa án tuyên khi xét xử (vẫn bị kết tội bằng bản án có tội nhưng không phải chịu hình phạt chính)."
+      },
+      {
+        id: "LHS_134",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A đã bị kết án về tội phạm rất nghiêm trọng do cố ý, chưa được xóa án tích mà lại tiếp tục thực hiện hành vi phạm tội phạm rất nghiêm trọng do cố ý. A thuộc trường hợp nào?",
+        options: [
+          "Thuộc trường hợp phạm tội nhiều lần theo quy định tại Điều 52 Bộ luật Hình sự.",
+          "Thuộc trường hợp tái phạm thông thường theo khoản 1 Điều 53 Bộ luật Hình sự.",
+          "Thuộc trường hợp tái phạm nguy hiểm theo điểm a khoản 2 Điều 53 Bộ luật Hình sự.",
+          "Thuộc trường hợp phạm tội có tính chất chuyên nghiệp theo quy định của luật."
+        ],
+        answer: 2,
+        explain: "Điểm a khoản 2 Điều 53 BLHS: Đã bị kết án về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng do cố ý, chưa được xóa án tích mà lại thực hiện hành vi phạm tội về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng do cố ý thì thuộc trường hợp TÁI PHẠM NGUY HIỂM."
+      },
+      {
+        id: "LHS_135",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A cầm dao xông vào nhà định chém B nhưng chém nhầm vào C (người đang mặc áo giống B đứng quay lưng) làm C tử vong. Đây là dạng sai lầm nào và xử lý ra sao?",
+        options: [
+          "Sai lầm về đối tượng tác động; A vẫn phải chịu trách nhiệm hình sự về tội giết người theo Điều 123.",
+          "Sai lầm về pháp luật; A được miễn trách nhiệm hình sự về tội giết người và chỉ chịu tội vô ý làm chết người.",
+          "Sự kiện bất ngờ; A không phải chịu trách nhiệm hình sự đối với cái chết của C vì không có mâu thuẫn với C.",
+          "Phạm tội chưa đạt đối với B và phạm tội vô ý làm chết người đối với C trong cùng một hành vi."
+        ],
+        answer: 0,
+        explain: "Đây là sai lầm về đối tượng tác động (nhầm người này với người khác cùng thuộc khách thể tính mạng con người). Sai lầm này không làm thay đổi bản chất lỗi cố ý tước đoạt tính mạng người khác nên A vẫn phạm tội Giết người (Điều 123)."
+      },
+      {
+        id: "LHS_136",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A có ý định giết B, lẻn vào phòng dùng dao đâm nhiều nhát vào ngực B. Tuy nhiên kết quả giám định pháp y xác định B đã chết do nhồi máu cơ tim từ 1 giờ trước khi A đâm. Xử lý A thế nào?",
+        options: [
+          "A không phạm tội giết người vì đối tượng tác động của tội giết người phải là con người đang sống.",
+          "A vẫn phải chịu trách nhiệm hình sự về tội giết người ở giai đoạn phạm tội chưa đạt (chưa đạt vô hiệu).",
+          "A chỉ bị truy cứu trách nhiệm hình sự về tội xâm phạm thi thể, mồ mả, hài cốt theo Điều 319.",
+          "A được miễn toàn bộ trách nhiệm hình sự vì hành vi đâm không có quan hệ nhân quả với cái chết."
+        ],
+        answer: 1,
+        explain: "Đây là trường hợp 'phạm tội chưa đạt vô hiệu' (sai lầm về đối tượng tác động: tưởng nạn nhân còn sống để giết nhưng thực tế nạn nhân đã chết trước đó). Ý chí chủ quan và hành vi nguy hiểm của A đã bộc lộ đầy đủ nên A vẫn chịu TNHS về tội Giết người chưa đạt (Điều 15, Điều 123 BLHS)."
+      },
+      {
+        id: "LHS_137",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Trong cùng một hành vi phạm tội, một tình tiết vừa là dấu hiệu định tội (hoặc định khung hình phạt) vừa có tên trong danh mục tình tiết tăng nặng tại Điều 52. Tòa án xử lý thế nào?",
+        options: [
+          "Áp dụng đồng thời cả hai lần để đảm bảo tính nghiêm minh và răn đe của pháp luật hình sự.",
+          "Chỉ sử dụng tình tiết đó để định tội hoặc định khung, không được coi là tình tiết tăng nặng nữa.",
+          "Chỉ sử dụng tình tiết đó làm tình tiết tăng nặng trách nhiệm hình sự và hạ khung hình phạt xuống.",
+          "Tùy nghi lựa chọn áp dụng một trong hai theo hướng có lợi hơn cho người bị hại trong vụ án."
+        ],
+        answer: 1,
+        explain: "Khoản 2 Điều 52 BLHS: Các tình tiết đã được Bộ luật này quy định là dấu hiệu định tội hoặc định khung hình phạt thì không được coi là tình tiết tăng nặng."
+      },
+      {
+        id: "LHS_138",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Theo Điều 75 Bộ luật Hình sự 2015, việc pháp nhân thương mại chịu trách nhiệm hình sự có loại trừ trách nhiệm hình sự của cá nhân trực tiếp thực hiện hành vi không?",
+        options: [
+          "Có loại trừ hoàn toàn trách nhiệm hình sự của cá nhân vì cá nhân hành động nhân danh pháp nhân.",
+          "Không loại trừ trách nhiệm hình sự của cá nhân nếu cá nhân đó có đủ dấu hiệu cấu thành tội phạm.",
+          "Chỉ truy cứu trách nhiệm hình sự đối với cá nhân nếu pháp nhân thương mại không đủ tiền nộp phạt.",
+          "Chỉ truy cứu trách nhiệm hình sự đối với người đại diện theo pháp luật của pháp nhân thương mại."
+        ],
+        answer: 1,
+        explain: "Khoản 2 Điều 75 BLHS 2015: Việc pháp nhân thương mại chịu trách nhiệm hình sự không loại trừ trách nhiệm hình sự của cá nhân."
+      },
+      {
+        id: "LHS_139",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "Người đang được hưởng án treo mà lại phạm tội mới trong thời gian thử thách thì Tòa án xử lý phần hình phạt tù của bản án treo trước đó như thế nào (khoản 5 Điều 65)?",
+        options: [
+          "Cho tiếp tục hưởng án treo đối với bản án cũ và chỉ phải chấp hành hình phạt của tội phạm mới.",
+          "Buộc phải chấp hành hình phạt tù của bản án trước và tổng hợp với hình phạt của bản án mới.",
+          "Chuyển toàn bộ hình phạt tù của bản án treo trước đó sang hình phạt cải tạo không giam giữ.",
+          "Xóa bỏ hiệu lực của bản án treo cũ và chỉ xét xử độc lập đối với hành vi phạm tội mới."
+        ],
+        answer: 1,
+        explain: "Khoản 5 Điều 65 BLHS: Trong thời gian thử thách, nếu người được hưởng án treo cố ý vi phạm nghĩa vụ theo quy định của Luật Thi hành án hình sự 02 lần trở lên, thì Tòa án có thể quyết định buộc người đó phải chấp hành hình phạt tù của bản án đã cho hưởng án treo. Trường hợp thực hiện hành vi phạm tội mới thì Tòa án buộc người đó phải chấp hành hình phạt của bản án trước và tổng hợp với hình phạt của bản án mới."
+      },
+      {
+        id: "LHS_140",
+        topic: "Tình huống tổng hợp nâng cao",
+        difficulty: "Vận dụng cao",
+        q: "A bị Tòa án tuyên phạt 02 năm tù giam (bản án đã có hiệu lực), sau đó phát hiện trước khi có bản án này A còn thực hiện một tội khác bị tuyên phạt 03 năm tù. Tổng hợp hình phạt thế nào?",
+        options: [
+          "Tổng hợp hình phạt của hai bản án (tối đa 05 năm) và trừ đi thời gian đã chấp hành của bản án trước.",
+          "Cộng dồn 02 năm và 03 năm thành 05 năm tù và buộc A phải chấp hành lại từ đầu toàn bộ 05 năm.",
+          "Chỉ buộc A chấp hành bản án nặng hơn là 03 năm tù và miễn toàn bộ 02 năm tù của bản án trước.",
+          "Tách riêng hai bản án để thi hành độc lập lần lượt mà không được phép tổng hợp hình phạt chung."
+        ],
+        answer: 0,
+        explain: "Khoản 1 Điều 56 BLHS: Trong trường hợp một người đang phải chấp hành một bản án mà lại bị xét xử về tội đã phạm trước khi có bản án này, thì Tòa án quyết định hình phạt đối với tội đang bị xét xử, sau đó quyết định hình phạt chung theo quy định tại Điều 55. Thời gian đã chấp hành hình phạt của bản án trước được trừ vào thời hạn chấp hành hình phạt chung."
+      }
+    ];
+
+    /**
+     * CẤU TRÚC PHÂN BỔ 50 CÂU HỎI CHO MỖI ĐỀ THI CHUẨN
+     * Đảm bảo bao phủ toàn diện cả 6 phần kiến thức theo tỷ trọng chuẩn.
+     */
+    const EXAM_BLUEPRINT = [
+      { topic: "Khái niệm & Dấu hiệu tội phạm", count: 8 },
+      { topic: "Cấu thành tội phạm", count: 8 },
+      { topic: "Phân loại tội phạm", count: 7 },
+      { topic: "Hình phạt trong Luật Hình sự", count: 9 },
+      { topic: "Độ tuổi chịu trách nhiệm hình sự", count: 8 },
+      { topic: "Tình huống tổng hợp nâng cao", count: 10 }
+    ];
+
+    const STORAGE_KEYS = {
+      HISTORY: "lhs_exam_history_v1",
+      SEEN_IDS: "lhs_seen_question_ids_v1",
+      SHEETS_URL: "lhs_google_sheets_url_v1",
+      CANDIDATE: "lhs_last_candidate_v1"
+    };
+
+    const app = {
+      state: {
+        mode: "standard", // 'standard' | 'practice'
+        candidateName: "",
+        questions: [], // 50 shuffled questions with mapped options
+        currentIndex: 0,
+        userAnswers: {}, // { index: selectedOptionIndex }
+        flags: {}, // { index: true }
+        practiceChecked: {}, // { index: true }
+        timeRemaining: 3600, // 60 minutes in seconds
+        startTime: null,
+        timerInterval: null,
+        lastResult: null,
+        reviewFilter: "all"
+      },
+
+      init() {
+        // Update bank count
+        document.getElementById("totalBankCount").textContent = QUESTION_BANK.length;
+
+        // Restore candidate name
+        const savedName = localStorage.getItem(STORAGE_KEYS.CANDIDATE);
+        if (savedName) {
+          document.getElementById("candidateName").value = savedName;
+        }
+
+        // Render blueprint on start page
+        this.renderBlueprint();
+
+        // Update seen progress & history badge & sheets status
+        this.updateSeenProgressUI();
+        this.updateHistoryBadge();
+        this.updateSheetsStatusUI();
+
+        // Keyboard shortcuts
+        document.addEventListener("keydown", (e) => {
+          const examView = document.getElementById("viewExam");
+          if (examView.classList.contains("hidden")) return;
+          if (!document.getElementById("modalConfirmSubmit").classList.contains("hidden")) return;
+          if (!document.getElementById("modalGoogleSheets").classList.contains("hidden")) return;
+
+          const key = e.key.toUpperCase();
+          if (key === "1" || key === "A") this.selectOption(0);
+          else if (key === "2" || key === "B") this.selectOption(1);
+          else if (key === "3" || key === "C") this.selectOption(2);
+          else if (key === "4" || key === "D") this.selectOption(3);
+          else if (e.key === "ArrowRight") this.nextQuestion();
+          else if (e.key === "ArrowLeft") this.prevQuestion();
+        });
+      },
+
+      // ==================== HELPERS ====================
+      shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      },
+
+      showToast(message, type = "info") {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        const colors = {
+          success: "bg-emerald-600 text-white border-emerald-500",
+          error: "bg-rose-600 text-white border-rose-500",
+          warning: "bg-amber-500 text-navy-900 border-amber-400",
+          info: "bg-navy-800 text-white border-navy-700"
+        };
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center gap-2 transition transform translate-y-0 ${colors[type] || colors.info}`;
+        toast.innerHTML = `<span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      },
+
+      formatTime(seconds) {
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      },
+
+      getSeenIds() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEYS.SEEN_IDS) || "[]");
+        } catch {
+          return [];
+        }
+      },
+
+      saveSeenIds(ids) {
+        const unique = Array.from(new Set(ids));
+        localStorage.setItem(STORAGE_KEYS.SEEN_IDS, JSON.stringify(unique));
+        this.updateSeenProgressUI();
+      },
+
+      resetSeenQuestions() {
+        localStorage.removeItem(STORAGE_KEYS.SEEN_IDS);
+        this.updateSeenProgressUI();
+        this.showToast("Đã đặt lại danh sách câu hỏi đã làm. Vòng bốc đề mới bắt đầu!", "info");
+      },
+
+      updateSeenProgressUI() {
+        const seen = this.getSeenIds();
+        const el = document.getElementById("seenProgressText");
+        if (el) el.textContent = `${seen.length}/${QUESTION_BANK.length} câu`;
+      },
+
+      getHistory() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || "[]");
+        } catch {
+          return [];
+        }
+      },
+
+      saveHistory(list) {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+        this.updateHistoryBadge();
+      },
+
+      updateHistoryBadge() {
+        const count = this.getHistory().length;
+        document.getElementById("historyBadge").textContent = count;
+      },
+
+      // ==================== RENDER BLUEPRINT ====================
+      renderBlueprint() {
+        const container = document.getElementById("topicBlueprintList");
+        container.innerHTML = EXAM_BLUEPRINT.map((item, idx) => {
+          const bankTotal = QUESTION_BANK.filter(q => q.topic === item.topic).length;
+          return `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-navy-800 text-white text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>
+                <span class="font-medium text-slate-800">${item.topic}</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-bold text-navy-800">${item.count} câu</span>
+                <span class="text-[11px] text-slate-400 block">Kho: ${bankTotal} câu</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      },
+
+      // ==================== NAVIGATION ====================
+      switchView(viewId) {
+        ["viewStart", "viewExam", "viewResult", "viewHistory"].forEach(id => {
+          document.getElementById(id).classList.add("hidden");
+        });
+        document.getElementById(viewId).classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      },
+
+      goHome() {
+        if (!document.getElementById("viewExam").classList.contains("hidden")) {
+          this.showToast("Bạn đang trong phòng thi. Hãy nộp bài trước khi rời đi!", "warning");
+          return;
+        }
+        this.updateSeenProgressUI();
+        this.switchView("viewStart");
+      },
+
+      showHistoryView() {
+        if (!document.getElementById("viewExam").classList.contains("hidden")) {
+          this.showToast("Vui lòng nộp bài thi hiện tại trước khi xem lịch sử!", "warning");
+          return;
+        }
+        this.renderHistoryTable();
+        this.switchView("viewHistory");
+      },
+
+      // ==================== EXAM GENERATION (NO DUPLICATES, BALANCED) ====================
+      buildExamQuestions(useAntiRepeat) {
+        const seenSet = new Set(useAntiRepeat ? this.getSeenIds() : []);
+        const selectedRaw = [];
+        const usedIds = new Set();
+
+        // Pick according to EXAM_BLUEPRINT per topic
+        for (const slot of EXAM_BLUEPRINT) {
+          const pool = QUESTION_BANK.filter(q => q.topic === slot.topic && !usedIds.has(q.id));
+          const unseenPool = pool.filter(q => !seenSet.has(q.id));
+          const seenPool = pool.filter(q => seenSet.has(q.id));
+
+          let chosen = [];
+          if (useAntiRepeat && unseenPool.length >= slot.count) {
+            chosen = this.shuffleArray(unseenPool).slice(0, slot.count);
+          } else if (useAntiRepeat && unseenPool.length > 0) {
+            const part1 = this.shuffleArray(unseenPool);
+            const needed = slot.count - part1.length;
+            const part2 = this.shuffleArray(seenPool).slice(0, needed);
+            chosen = [...part1, ...part2];
+          } else {
+            chosen = this.shuffleArray(pool).slice(0, slot.count);
+          }
+
+          chosen.forEach(q => {
+            usedIds.add(q.id);
+            selectedRaw.push(q);
+          });
+        }
+
+        // Fallback safety if total < 50
+        if (selectedRaw.length < 50) {
+          const remaining = this.shuffleArray(QUESTION_BANK.filter(q => !usedIds.has(q.id)));
+          selectedRaw.push(...remaining.slice(0, 50 - selectedRaw.length));
+        }
+
+        // Shuffle overall order of 50 questions and shuffle A, B, C, D options with exact answer mapping
+        const shuffledQuestions = this.shuffleArray(selectedRaw).map((q, index) => {
+          const indexedOptions = q.options.map((optText, origIdx) => ({
+            text: optText,
+            isCorrect: origIdx === q.answer
+          }));
+          const shuffledOpts = this.shuffleArray(indexedOptions);
+          const newAnswerIndex = shuffledOpts.findIndex(o => o.isCorrect);
+
+          return {
+            examNumber: index + 1,
+            id: q.id,
+            topic: q.topic,
+            difficulty: q.difficulty,
+            q: q.q,
+            options: shuffledOpts.map(o => o.text),
+            answer: newAnswerIndex,
+            explain: q.explain
+          };
+        });
+
+        return shuffledQuestions;
+      },
+
+      startExam() {
+        const nameInput = document.getElementById("candidateName").value.trim();
+        if (!nameInput) {
+          this.showToast("Vui lòng nhập Họ và tên thí sinh trước khi vào phòng thi!", "warning");
+          document.getElementById("candidateName").focus();
+          return;
+        }
+        localStorage.setItem(STORAGE_KEYS.CANDIDATE, nameInput);
+
+        const mode = document.querySelector('input[name="examMode"]:checked').value;
+        const antiRepeat = document.getElementById("antiRepeatToggle").checked;
+
+        // Generate 50 unique questions
+        const questions = this.buildExamQuestions(antiRepeat);
+
+        // Save seen IDs
+        const currentSeen = this.getSeenIds();
+        const newIds = questions.map(q => q.id);
+        // If all questions have been seen, keep fresh cycle
+        if (currentSeen.length + newIds.length > QUESTION_BANK.length) {
+          this.saveSeenIds(newIds);
+        } else {
+          this.saveSeenIds([...currentSeen, ...newIds]);
+        }
+
+        // Initialize exam state
+        clearInterval(this.state.timerInterval);
+        this.state = {
+          mode,
+          candidateName: nameInput,
+          questions,
+          currentIndex: 0,
+          userAnswers: {},
+          flags: {},
+          practiceChecked: {},
+          timeRemaining: 60 * 60, // 60 minutes = 3600 seconds
+          startTime: Date.now(),
+          timerInterval: null,
+          lastResult: null,
+          reviewFilter: "all"
+        };
+
+        document.getElementById("examCandidateDisplay").textContent = nameInput;
+        this.renderQuestionGrid();
+        this.renderCurrentQuestion();
+        this.updateExamProgress();
+        this.startTimer();
+        this.switchView("viewExam");
+        this.showToast("Đề thi 50 câu đã sẵn sàng. Chúc bạn làm bài đạt kết quả cao!", "success");
+      },
+
+      // ==================== TIMER ====================
+      startTimer() {
+        const timerDisplay = document.getElementById("timerDisplay");
+        const timerBox = document.getElementById("timerBox");
+        timerDisplay.textContent = this.formatTime(this.state.timeRemaining);
+        timerBox.classList.remove("bg-rose-700", "timer-urgent");
+        timerBox.classList.add("bg-navy-900");
+
+        this.state.timerInterval = setInterval(() => {
+          this.state.timeRemaining -= 1;
+          if (this.state.timeRemaining <= 0) {
+            this.state.timeRemaining = 0;
+            timerDisplay.textContent = "00:00";
+            clearInterval(this.state.timerInterval);
+            this.showToast("Hết thời gian 60 phút! Hệ thống tự động nộp bài.", "warning");
+            this.submitExam(true);
+            return;
+          }
+
+          timerDisplay.textContent = this.formatTime(this.state.timeRemaining);
+
+          // Urgent warning under 5 minutes (300 seconds)
+          if (this.state.timeRemaining <= 300) {
+            timerBox.classList.remove("bg-navy-900");
+            timerBox.classList.add("bg-rose-700", "timer-urgent");
+          }
+        }, 1000);
+      },
+
+      // ==================== QUESTION RENDERING & INTERACTION ====================
+      renderQuestionGrid() {
+        const grid = document.getElementById("questionGrid");
+        grid.innerHTML = this.state.questions.map((q, idx) => {
+          const isCurrent = idx === this.state.currentIndex;
+          const isAnswered = this.state.userAnswers[idx] !== undefined;
+          const isFlagged = !!this.state.flags[idx];
+
+          let btnClass = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+          if (isFlagged) {
+            btnClass = "bg-amber-400 text-navy-950 border-amber-500 font-extrabold";
+          } else if (isAnswered) {
+            btnClass = "bg-navy-700 text-white border-navy-800 font-bold";
+          }
+
+          if (isCurrent) {
+            btnClass += " ring-2 ring-emerald-500 ring-offset-1";
+          }
+
+          return `
+            <button onclick="app.goToQuestion(${idx})" class="h-9 rounded-lg border text-xs transition flex items-center justify-center relative ${btnClass}">
+              ${idx + 1}
+              ${isFlagged && isAnswered ? '<span class="w-1.5 h-1.5 rounded-full bg-navy-900 absolute top-1 right-1"></span>' : ''}
+            </button>
+          `;
+        }).join("");
+      },
+
+      renderCurrentQuestion() {
+        const idx = this.state.currentIndex;
+        const item = this.state.questions[idx];
+        const selected = this.state.userAnswers[idx];
+        const isFlagged = !!this.state.flags[idx];
+        const isPracticeChecked = !!this.state.practiceChecked[idx];
+
+        document.getElementById("qNumberBadge").textContent = `Câu ${idx + 1} / ${this.state.questions.length}`;
+        document.getElementById("qTopicBadge").textContent = item.topic;
+        document.getElementById("qDifficultyBadge").textContent = item.difficulty;
+        document.getElementById("qText").textContent = item.q;
+
+        // Flag button UI
+        const flagBtn = document.getElementById("btnFlagQuestion");
+        const flagText = document.getElementById("flagBtnText");
+        if (isFlagged) {
+          flagBtn.classList.add("bg-amber-100", "border-amber-400", "text-amber-900");
+          flagText.textContent = "Đã đánh dấu";
+        } else {
+          flagBtn.classList.remove("bg-amber-100", "border-amber-400", "text-amber-900");
+          flagText.textContent = "Đánh dấu xem lại";
+        }
+
+        // Render options A, B, C, D
+        const letters = ["A", "B", "C", "D"];
+        const optionsContainer = document.getElementById("qOptionsContainer");
+        optionsContainer.innerHTML = item.options.map((optText, optIdx) => {
+          const isSelected = selected === optIdx;
+          let cardStyle = "border-slate-200 hover:border-navy-400 hover:bg-slate-50 text-slate-800";
+          let badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
+
+          if (this.state.mode === "practice" && isPracticeChecked) {
+            if (optIdx === item.answer) {
+              cardStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-medium";
+              badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+            } else if (isSelected && optIdx !== item.answer) {
+              cardStyle = "border-rose-500 bg-rose-50 text-rose-950";
+              badgeStyle = "bg-rose-600 text-white border-rose-600";
+            }
+          } else if (isSelected) {
+            cardStyle = "border-navy-700 bg-navy-50/80 text-navy-950 font-medium shadow-xs";
+            badgeStyle = "bg-navy-800 text-white border-navy-800";
+          }
+
+          return `
+            <button type="button" onclick="app.selectOption(${optIdx})" class="w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 ${cardStyle}">
+              <span class="w-7 h-7 rounded-lg border font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition ${badgeStyle}">
+                ${letters[optIdx]}
+              </span>
+              <span class="text-sm sm:text-[15px] leading-relaxed flex-1">${optText}</span>
+            </button>
+          `;
+        }).join("");
+
+        // Practice Mode Controls
+        const btnCheckPractice = document.getElementById("btnCheckPractice");
+        const expBox = document.getElementById("practiceExplanationBox");
+        if (this.state.mode === "practice") {
+          btnCheckPractice.classList.remove("hidden");
